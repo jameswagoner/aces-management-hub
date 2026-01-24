@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Filter } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
@@ -55,7 +54,6 @@ const ModulesPage = () => {
     retryTranscoding,
   } = useModules();
 
-  const [activeTab, setActiveTab] = useState<"modules" | "categories">("modules");
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingModule, setEditingModule] = useState<TrainingModule | null>(null);
   const [deletingModule, setDeletingModule] = useState<TrainingModule | null>(null);
@@ -207,115 +205,91 @@ const ModulesPage = () => {
       {/* Stats */}
       <ModuleStats stats={stats} />
 
-      {/* Tabs */}
-      <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "modules" | "categories")}>
-        <TabsList>
-          <TabsTrigger value="modules">Modules</TabsTrigger>
-          <TabsTrigger value="categories">Categories</TabsTrigger>
-        </TabsList>
+      {/* Filters */}
+      <Card>
+        <CardContent className="p-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <SearchInput
+              value={searchQuery}
+              onChange={setSearchQuery}
+              placeholder="Search modules..."
+              className="w-64"
+            />
+            
+            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+              <SelectTrigger className="w-48">
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                {categories.map((cat) => (
+                  <SelectItem key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-        <TabsContent value="modules" className="space-y-4">
-          {/* Filters */}
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex flex-wrap items-center gap-4">
-                <SearchInput
-                  value={searchQuery}
-                  onChange={setSearchQuery}
-                  placeholder="Search modules..."
-                  className="w-64"
-                />
-                
-                <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                  <SelectTrigger className="w-48">
-                    <SelectValue placeholder="Category" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Categories</SelectItem>
-                    {categories.map((cat) => (
-                      <SelectItem key={cat.id} value={cat.id}>
-                        {cat.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+            <Select value={contentTypeFilter} onValueChange={setContentTypeFilter}>
+              <SelectTrigger className="w-36">
+                <SelectValue placeholder="Type" />
+              </SelectTrigger>
+              <SelectContent>
+                {CONTENT_TYPE_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-                <Select value={contentTypeFilter} onValueChange={setContentTypeFilter}>
-                  <SelectTrigger className="w-36">
-                    <SelectValue placeholder="Type" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {CONTENT_TYPE_OPTIONS.map((opt) => (
-                      <SelectItem key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+            <Select value={transcodingFilter} onValueChange={setTranscodingFilter}>
+              <SelectTrigger className="w-40">
+                <SelectValue placeholder="Transcoding" />
+              </SelectTrigger>
+              <SelectContent>
+                {TRANSCODING_STATUS_OPTIONS.map((opt) => (
+                  <SelectItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
 
-                <Select value={transcodingFilter} onValueChange={setTranscodingFilter}>
-                  <SelectTrigger className="w-40">
-                    <SelectValue placeholder="Transcoding" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {TRANSCODING_STATUS_OPTIONS.map((opt) => (
-                      <SelectItem key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </CardContent>
-          </Card>
+      {/* Bulk Actions */}
+      <BulkActionsBar
+        selectedCount={selectedRows.size}
+        onPublish={handleBulkPublish}
+        onUnpublish={handleBulkUnpublish}
+        onDelete={handleBulkDelete}
+        onRetryTranscoding={handleBulkRetryTranscoding}
+        onClear={clearSelection}
+        hasFailedTranscodings={hasFailedTranscodings}
+      />
 
-          {/* Bulk Actions */}
-          <BulkActionsBar
-            selectedCount={selectedRows.size}
-            onPublish={handleBulkPublish}
-            onUnpublish={handleBulkUnpublish}
-            onDelete={handleBulkDelete}
-            onRetryTranscoding={handleBulkRetryTranscoding}
-            onClear={clearSelection}
-            hasFailedTranscodings={hasFailedTranscodings}
+      {/* Table */}
+      <Card>
+        <CardContent className="p-0">
+          <ModulesTable
+            modules={paginatedData}
+            categories={categories}
+            selectedRows={selectedRows}
+            onToggleRow={toggleRowSelection}
+            onToggleAll={toggleAllSelection}
+            isAllSelected={isAllSelected}
+            sortColumn={sortColumn}
+            sortDirection={sortDirection}
+            onSort={toggleSort}
+            onView={handleViewModule}
+            onEdit={handleEditModule}
+            onDelete={handleDeleteModule}
+            onRetryTranscoding={handleRetryTranscoding}
           />
-
-          {/* Table */}
-          <Card>
-            <CardContent className="p-0">
-              <ModulesTable
-                modules={paginatedData}
-                categories={categories}
-                selectedRows={selectedRows}
-                onToggleRow={toggleRowSelection}
-                onToggleAll={toggleAllSelection}
-                isAllSelected={isAllSelected}
-                sortColumn={sortColumn}
-                sortDirection={sortDirection}
-                onSort={toggleSort}
-                onView={handleViewModule}
-                onEdit={handleEditModule}
-                onDelete={handleDeleteModule}
-                onRetryTranscoding={handleRetryTranscoding}
-              />
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="categories">
-          <Card>
-            <CardHeader>
-              <CardTitle>Module Categories</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {/* Category list will be rendered here in a separate component */}
-              <p className="text-muted-foreground">
-                Manage your training module categories. Drag to reorder, click edit to modify.
-              </p>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+        </CardContent>
+      </Card>
 
       {/* Modals */}
       <ModuleFormModal
