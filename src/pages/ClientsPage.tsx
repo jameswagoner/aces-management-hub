@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Plus, Download, Trash2, Building2 } from "lucide-react";
+import { Plus, Trash2, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -21,7 +21,7 @@ import {
 import { useClients } from "@/hooks/useClients";
 import { useDataTable } from "@/hooks/useDataTable";
 import { Client, ClientFormData, ClientStatus } from "@/types/client";
-import { exportClientsToCSV } from "@/lib/csv-export";
+
 
 const STATUS_OPTIONS = [
   { value: "Active", label: "Active" },
@@ -140,9 +140,6 @@ export default function ClientsPage() {
     }
   };
 
-  const handleExportCSV = () => {
-    exportClientsToCSV(activeTab === "active" ? clients : archivedClients);
-  };
 
   const hasSelection = currentTable.selectedRows.size > 0;
 
@@ -160,10 +157,6 @@ export default function ClientsPage() {
           <Badge variant="secondary" className="text-sm">
             {activeCount} Active
           </Badge>
-          <Button variant="outline" onClick={handleExportCSV}>
-            <Download className="mr-2 h-4 w-4" />
-            Export CSV
-          </Button>
           <Button onClick={handleCreateClient}>
             <Plus className="mr-2 h-4 w-4" />
             Add Client
