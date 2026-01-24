@@ -1,4 +1,4 @@
-import { Video, FileText, ArrowUpDown, Eye, Pencil, Trash2, MoreHorizontal, Image } from "lucide-react";
+import { Video, FileText, ArrowUpDown, Eye, Pencil, Trash2, MoreHorizontal } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -77,7 +77,6 @@ export function ModulesTable({
               aria-label="Select all"
             />
           </TableHead>
-          <TableHead className="w-16">Thumbnail</TableHead>
           <TableHead>
             <SortableHeader column="title">Title</SortableHeader>
           </TableHead>
@@ -93,7 +92,7 @@ export function ModulesTable({
       <TableBody>
         {modules.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={8} className="h-32 text-center">
+            <TableCell colSpan={7} className="h-32 text-center">
               <div className="flex flex-col items-center gap-2 text-muted-foreground">
                 <FileText className="h-8 w-8" />
                 <p>No modules found</p>
@@ -114,19 +113,6 @@ export function ModulesTable({
                   onCheckedChange={() => onToggleRow(module.id)}
                   aria-label={`Select ${module.title}`}
                 />
-              </TableCell>
-              <TableCell>
-                <div className="h-10 w-14 rounded bg-muted flex items-center justify-center overflow-hidden">
-                  {module.thumbnailUrl ? (
-                    <img
-                      src={module.thumbnailUrl}
-                      alt={module.title}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <Image className="h-4 w-4 text-muted-foreground" />
-                  )}
-                </div>
               </TableCell>
               <TableCell>
                 <div>
