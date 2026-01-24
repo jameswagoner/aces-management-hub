@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ACES Training Platform - High-Visibility Industrial Safety Design System */
+
+@layer base {
+  :root {
+    /* Primary - Bright Orange */
+    --primary: 25 95% 50%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Accent - Amber */
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 25% 12%;
+    
+    /* Background & Surfaces */
+    --background: 210 20% 98%;
+    --foreground: 220 25% 12%;
+    
+    /* Cards - Pure White */
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+    
+    /* Secondary */
+    --secondary: 210 15% 93%;
+    --secondary-foreground: 220 25% 12%;
+    
+    /* Muted */
+    --muted: 210 15% 93%;
+    --muted-foreground: 220 15% 45%;
+    
+    /* Status Colors */
+    --success: 142 70% 40%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 25% 12%;
+    
+    --destructive: 0 84% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --info: 210 90% 50%;
+    --info-foreground: 0 0% 100%;
+    
+    /* Borders & Inputs */
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 25 95% 50%;
+    
+    --radius: 0.75rem;
+    
+    /* Sidebar - Light Industrial */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 25% 12%;
+    --sidebar-primary: 25 95% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 15% 95%;
+    --sidebar-accent-foreground: 220 25% 12%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 25 95% 50%;
+    
+    /* Chart Colors */
+    --chart-1: 25 95% 50%;
+    --chart-2: 142 70% 40%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 210 90% 50%;
+    --chart-5: 0 84% 50%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(25 95% 50%), hsl(38 92% 50%));
+    --gradient-primary-hover: linear-gradient(135deg, hsl(25 95% 45%), hsl(38 92% 45%));
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 25% 12% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 25% 12% / 0.07), 0 2px 4px -2px hsl(220 25% 12% / 0.05);
+    --shadow-lg: 0 10px 15px -3px hsl(220 25% 12% / 0.08), 0 4px 6px -4px hsl(220 25% 12% / 0.05);
+    --shadow-primary: 0 4px 14px -3px hsl(25 95% 50% / 0.35);
+    --shadow-primary-lg: 0 8px 25px -5px hsl(25 95% 50% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Work Sans', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  /* Primary gradient button */
+  .btn-primary-gradient {
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+    box-shadow: var(--shadow-primary);
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary-gradient:hover {
+    background: var(--gradient-primary-hover);
+    box-shadow: var(--shadow-primary-lg);
+    transform: translateY(-1px);
+  }
+  
+  /* Card hover states */
+  .card-hover {
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .card-hover:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+  
+  /* Orange glow effect */
+  .glow-primary {
+    box-shadow: var(--shadow-primary-lg);
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+  
+  /* Gradient text utility */
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
