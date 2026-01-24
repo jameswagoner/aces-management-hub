@@ -44,12 +44,63 @@ function saveTokens(tokens: APIToken[]): void {
   localStorage.setItem(TOKENS_STORAGE_KEY, JSON.stringify(tokens));
 }
 
+function seedExampleClients(): void {
+  const existing = loadClients();
+  if (existing.length > 0) return;
+
+  const now = new Date().toISOString();
+  const exampleClients: Client[] = [
+    {
+      id: crypto.randomUUID(),
+      organizationName: "Acme Corporation",
+      status: "Active",
+      contractStartDate: "2024-01-15",
+      notes: "Enterprise client with multi-year contract. Primary focus on compliance training.",
+      primaryContactName: "John Smith",
+      primaryContactEmail: "john.smith@acme.com",
+      primaryContactPhone: "5551234567",
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    },
+    {
+      id: crypto.randomUUID(),
+      organizationName: "TechStart Inc",
+      status: "Trial",
+      contractStartDate: "2024-06-01",
+      notes: "30-day trial period. Evaluating for 50 users.",
+      primaryContactName: "Sarah Johnson",
+      primaryContactEmail: "sarah@techstart.io",
+      primaryContactPhone: "5559876543",
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    },
+    {
+      id: crypto.randomUUID(),
+      organizationName: "Global Industries Ltd",
+      status: "Active",
+      contractStartDate: "2023-09-01",
+      notes: null,
+      primaryContactName: "Michael Chen",
+      primaryContactEmail: "m.chen@globalind.com",
+      primaryContactPhone: "5555551212",
+      createdAt: now,
+      updatedAt: now,
+      deletedAt: null,
+    },
+  ];
+
+  saveClients(exampleClients);
+}
+
 export function useClients() {
   const [clients, setClients] = useState<Client[]>([]);
   const [tokens, setTokens] = useState<APIToken[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    seedExampleClients();
     setClients(loadClients());
     setTokens(loadTokens());
     setLoading(false);
