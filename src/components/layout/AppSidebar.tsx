@@ -2,7 +2,8 @@ import {
   Home, 
   Building2,
   ChevronLeft,
-  Shield
+  Shield,
+  BookOpen
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -22,8 +23,8 @@ import { cn } from "@/lib/utils";
 const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Clients", url: "/clients", icon: Building2 },
+  { title: "Training Modules", url: "/modules", icon: BookOpen },
 ];
-
 export function AppSidebar() {
   const { state } = useSidebar();
   const location = useLocation();

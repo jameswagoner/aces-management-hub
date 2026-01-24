@@ -7,6 +7,9 @@ import { DashboardLayout } from "@/components/layout";
 import Dashboard from "./pages/Dashboard";
 import ClientsPage from "./pages/ClientsPage";
 import ClientDetailPage from "./pages/ClientDetailPage";
+import ModulesPage from "./pages/ModulesPage";
+import ModuleDetailPage from "./pages/ModuleDetailPage";
+import CategoriesPage from "./pages/CategoriesPage";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
@@ -30,6 +33,9 @@ const App = () => (
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/clients" element={<ClientsPage />} />
                 <Route path="/clients/:id" element={<ClientDetailPage />} />
+                <Route path="/modules" element={<ModulesPage />} />
+                <Route path="/modules/:id" element={<ModuleDetailPage />} />
+                <Route path="/categories" element={<CategoriesPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </DashboardLayout>

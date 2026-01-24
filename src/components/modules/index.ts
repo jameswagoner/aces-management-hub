@@ -1,1 +1,9 @@
 export { AssignUsersModal } from "./AssignUsersModal";
+export { ModuleStats } from "./ModuleStats";
+export { ModulesTable } from "./ModulesTable";
+export { ModuleFormModal } from "./ModuleFormModal";
+export { DeleteModuleDialog } from "./DeleteModuleDialog";
+export { TranscodingStatus } from "./TranscodingStatus";
+export { FileUploadZone } from "./FileUploadZone";
+export { CategoryList } from "./CategoryList";
+export { BulkActionsBar } from "./BulkActionsBar";
