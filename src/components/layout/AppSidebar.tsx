@@ -1,5 +1,6 @@
 import { 
   Home, 
+  Building2,
   ChevronLeft,
   Shield
 } from "lucide-react";
@@ -20,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
+  { title: "Clients", url: "/clients", icon: Building2 },
 ];
 
 export function AppSidebar() {
