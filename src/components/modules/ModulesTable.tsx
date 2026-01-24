@@ -81,9 +81,6 @@ export function ModulesTable({
           <TableHead>
             <SortableHeader column="title">Title</SortableHeader>
           </TableHead>
-          <TableHead>
-            <SortableHeader column="categoryId">Category</SortableHeader>
-          </TableHead>
           <TableHead>Type</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Transcoding</TableHead>
@@ -96,7 +93,7 @@ export function ModulesTable({
       <TableBody>
         {modules.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={9} className="h-32 text-center">
+            <TableCell colSpan={8} className="h-32 text-center">
               <div className="flex flex-col items-center gap-2 text-muted-foreground">
                 <FileText className="h-8 w-8" />
                 <p>No modules found</p>
@@ -134,13 +131,10 @@ export function ModulesTable({
               <TableCell>
                 <div>
                   <p className="font-medium">{module.title}</p>
-                  <p className="text-xs text-muted-foreground line-clamp-1">
-                    {module.description}
-                  </p>
+                  <Badge variant="outline" className="text-[10px] px-1.5 py-0 h-4 mt-1">
+                    {getCategoryName(module.categoryId)}
+                  </Badge>
                 </div>
-              </TableCell>
-              <TableCell>
-                <Badge variant="outline">{getCategoryName(module.categoryId)}</Badge>
               </TableCell>
               <TableCell>
                 <Badge variant="secondary" className="gap-1">
