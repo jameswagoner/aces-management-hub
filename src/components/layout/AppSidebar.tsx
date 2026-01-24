@@ -1,10 +1,5 @@
 import { 
   Home, 
-  Users, 
-  PlayCircle, 
-  UserPlus, 
-  FileText, 
-  Settings,
   ChevronLeft,
   Shield
 } from "lucide-react";
@@ -25,11 +20,6 @@ import { cn } from "@/lib/utils";
 
 const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
-  { title: "Users", url: "/users", icon: Users },
-  { title: "Training Modules", url: "/modules", icon: PlayCircle },
-  { title: "Onboarding", url: "/onboarding", icon: UserPlus },
-  { title: "Reports", url: "/reports", icon: FileText },
-  { title: "Settings", url: "/settings", icon: Settings },
 ];
 
 export function AppSidebar() {
