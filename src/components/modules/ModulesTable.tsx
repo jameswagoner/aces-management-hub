@@ -105,8 +105,13 @@ export function ModulesTable({
           </TableRow>
         ) : (
           modules.map((module) => (
-            <TableRow key={module.id} data-state={selectedRows.has(module.id) ? "selected" : undefined}>
-              <TableCell>
+            <TableRow 
+              key={module.id} 
+              data-state={selectedRows.has(module.id) ? "selected" : undefined}
+              onClick={() => onView(module)}
+              className="cursor-pointer"
+            >
+              <TableCell onClick={(e) => e.stopPropagation()}>
                 <Checkbox
                   checked={selectedRows.has(module.id)}
                   onCheckedChange={() => onToggleRow(module.id)}
@@ -176,7 +181,7 @@ export function ModulesTable({
                   {format(module.createdAt, "MMM d, yyyy")}
                 </span>
               </TableCell>
-              <TableCell>
+              <TableCell onClick={(e) => e.stopPropagation()}>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon" className="h-8 w-8">
