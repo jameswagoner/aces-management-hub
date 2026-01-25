@@ -153,7 +153,7 @@ export function useModules() {
     return newModule;
   }, []);
 
-  const updateModule = useCallback(async (id: string, data: Partial<ModuleFormData>) => {
+  const updateModule = useCallback(async (id: string, data: Partial<ModuleFormData> & { fileName?: string; fileSize?: number; thumbnailUrl?: string }) => {
     setIsLoading(true);
     await new Promise(r => setTimeout(r, 500));
     
