@@ -113,10 +113,6 @@ const ModuleDetailPage = () => {
         </div>
         
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={() => setIsEditOpen(true)}>
-            <Pencil className="mr-2 h-4 w-4" />
-            Edit
-          </Button>
           <Button variant="destructive" onClick={() => setIsDeleteOpen(true)}>
             <Trash2 className="mr-2 h-4 w-4" />
             Delete
@@ -129,8 +125,11 @@ const ModuleDetailPage = () => {
         <div className="lg:col-span-2 space-y-6">
           {/* Preview */}
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Preview</CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
+                <Pencil className="h-4 w-4" />
+              </Button>
             </CardHeader>
             <CardContent>
               {module.contentType === "video" ? (
@@ -173,8 +172,11 @@ const ModuleDetailPage = () => {
 
           {/* Description */}
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Description</CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
+                <Pencil className="h-4 w-4" />
+              </Button>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">{module.description}</p>
@@ -227,10 +229,36 @@ const ModuleDetailPage = () => {
 
         {/* Sidebar */}
         <div className="space-y-6">
-          {/* Info */}
+          {/* Thumbnail */}
           <Card>
-            <CardHeader>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
+              <CardTitle>Thumbnail</CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
+                <Pencil className="h-4 w-4" />
+              </Button>
+            </CardHeader>
+            <CardContent>
+              {module.thumbnailUrl ? (
+                <img 
+                  src={module.thumbnailUrl} 
+                  alt={module.title}
+                  className="w-full aspect-video object-cover rounded-md"
+                />
+              ) : (
+                <div className="w-full aspect-video bg-muted rounded-md flex items-center justify-center">
+                  <Video className="h-8 w-8 text-muted-foreground" />
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Details */}
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Details</CardTitle>
+              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
+                <Pencil className="h-4 w-4" />
+              </Button>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
