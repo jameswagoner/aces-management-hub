@@ -1,9 +1,16 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Pencil, Trash2, Video, FileText, Download, RefreshCw, Clock, Calendar } from "lucide-react";
+import { ArrowLeft, Pencil, Trash2, Video, FileText, Download, RefreshCw, Clock, Calendar, X, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import {
   Table,
   TableBody,
@@ -13,12 +20,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { TranscodingStatus } from "@/components/modules";
+import { ThumbnailModal } from "@/components/modules/ThumbnailModal";
+import { DescriptionEditor } from "@/components/modules/DescriptionEditor";
+import { FileUploadZone } from "@/components/modules/FileUploadZone";
 import { useModules } from "@/hooks/useModules";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { useState } from "react";
-import { DeleteModuleDialog, ModuleFormModal } from "@/components/modules";
-import { ContentType } from "@/types/module";
+import { DeleteModuleDialog } from "@/components/modules";
 
 function formatFileSize(bytes: number): string {
   if (bytes === 0) return "0 B";
@@ -33,7 +42,17 @@ const ModuleDetailPage = () => {
   const { toast } = useToast();
   const { getModule, getCategory, categories, updateModule, deleteModule, retryTranscoding, isLoading } = useModules();
   
-  const [isEditOpen, setIsEditOpen] = useState(false);
+  // Editing states for each card
+  const [isEditingPreview, setIsEditingPreview] = useState(false);
+  const [isEditingDescription, setIsEditingDescription] = useState(false);
+  const [isEditingDetails, setIsEditingDetails] = useState(false);
+  const [isThumbnailModalOpen, setIsThumbnailModalOpen] = useState(false);
+  
+  // Temporary edit values
+  const [editCategoryId, setEditCategoryId] = useState<string>("");
+  const [editIsPublished, setEditIsPublished] = useState<boolean>(false);
+  const [newVideoFile, setNewVideoFile] = useState<File | null>(null);
+  
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   
   const module = id ? getModule(id) : undefined;
@@ -69,17 +88,53 @@ const ModuleDetailPage = () => {
     navigate("/modules");
   };
 
-  const handleFormSubmit = async (
-    data: { title: string; description: string; categoryId: string; contentType: ContentType; isPublished: boolean },
-    publish: boolean
-  ) => {
-    await updateModule(module.id, { ...data, isPublished: publish });
-    toast({
-      title: "Module updated",
-      description: `"${data.title}" has been updated.`,
-    });
-    setIsEditOpen(false);
+  // Start editing details
+  const startEditingDetails = () => {
+    setEditCategoryId(module.categoryId);
+    setEditIsPublished(module.isPublished);
+    setIsEditingDetails(true);
   };
+
+  // Save details
+  const saveDetails = async () => {
+    await updateModule(module.id, {
+      categoryId: editCategoryId,
+      isPublished: editIsPublished,
+    });
+    toast({ title: "Details updated" });
+    setIsEditingDetails(false);
+  };
+
+  // Save description
+  const saveDescription = async (newDescription: string) => {
+    await updateModule(module.id, { description: newDescription });
+    toast({ title: "Description updated" });
+    setIsEditingDescription(false);
+  };
+
+  // Save thumbnail
+  const saveThumbnail = async (thumbnailUrl?: string, thumbnailFile?: File) => {
+    // In a real app, you'd upload the file first
+    const url = thumbnailUrl || (thumbnailFile ? URL.createObjectURL(thumbnailFile) : undefined);
+    await updateModule(module.id, { thumbnailUrl: url });
+    toast({ title: "Thumbnail updated" });
+  };
+
+  // Save new video
+  const saveVideo = async () => {
+    if (newVideoFile) {
+      // In a real app, you'd upload the file and trigger transcoding
+      await updateModule(module.id, {
+        fileName: newVideoFile.name,
+        fileSize: newVideoFile.size,
+      });
+      toast({ title: "Video updated", description: "Transcoding will begin shortly." });
+    }
+    setNewVideoFile(null);
+    setIsEditingPreview(false);
+  };
+
+  const activeCategories = categories.filter(c => c.isActive);
 
   return (
     <div className="space-y-6">
@@ -127,12 +182,36 @@ const ModuleDetailPage = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Preview</CardTitle>
-              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
-                <Pencil className="h-4 w-4" />
-              </Button>
+              {isEditingPreview ? (
+                <div className="flex items-center gap-1">
+                  <Button variant="ghost" size="icon" onClick={() => { setIsEditingPreview(false); setNewVideoFile(null); }}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" onClick={saveVideo} disabled={!newVideoFile}>
+                    <Check className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="ghost" size="icon" onClick={() => setIsEditingPreview(true)}>
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
             </CardHeader>
             <CardContent>
-              {module.contentType === "video" ? (
+              {isEditingPreview ? (
+                <FileUploadZone
+                  accept={module.contentType === "video" ? ".mp4,.mov,.avi" : ".pdf"}
+                  onFileSelect={setNewVideoFile}
+                  onFileRemove={() => setNewVideoFile(null)}
+                  selectedFile={newVideoFile}
+                  label={module.contentType === "video" ? "Upload New Video" : "Upload New PDF"}
+                  description={
+                    module.contentType === "video"
+                      ? "Drag and drop or click to browse. Accepts MP4, MOV, AVI"
+                      : "Drag and drop or click to browse. Accepts PDF only"
+                  }
+                />
+              ) : module.contentType === "video" ? (
                 module.transcodingStatus === "completed" ? (
                   <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
                     <video
@@ -174,12 +253,22 @@ const ModuleDetailPage = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Description</CardTitle>
-              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
-                <Pencil className="h-4 w-4" />
-              </Button>
+              {!isEditingDescription && (
+                <Button variant="ghost" size="icon" onClick={() => setIsEditingDescription(true)}>
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
             </CardHeader>
             <CardContent>
-              <p className="text-muted-foreground">{module.description}</p>
+              {isEditingDescription ? (
+                <DescriptionEditor
+                  content={module.description}
+                  onSave={saveDescription}
+                  onCancel={() => setIsEditingDescription(false)}
+                />
+              ) : (
+                <p className="text-muted-foreground">{module.description}</p>
+              )}
             </CardContent>
           </Card>
 
@@ -233,7 +322,7 @@ const ModuleDetailPage = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Thumbnail</CardTitle>
-              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
+              <Button variant="ghost" size="icon" onClick={() => setIsThumbnailModalOpen(true)}>
                 <Pencil className="h-4 w-4" />
               </Button>
             </CardHeader>
@@ -256,14 +345,40 @@ const ModuleDetailPage = () => {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0">
               <CardTitle>Details</CardTitle>
-              <Button variant="ghost" size="icon" onClick={() => setIsEditOpen(true)}>
-                <Pencil className="h-4 w-4" />
-              </Button>
+              {isEditingDetails ? (
+                <div className="flex items-center gap-1">
+                  <Button variant="ghost" size="icon" onClick={() => setIsEditingDetails(false)}>
+                    <X className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" onClick={saveDetails}>
+                    <Check className="h-4 w-4" />
+                  </Button>
+                </div>
+              ) : (
+                <Button variant="ghost" size="icon" onClick={startEditingDetails}>
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Category</span>
-                <Badge variant="outline">{category?.name || "Unknown"}</Badge>
+                {isEditingDetails ? (
+                  <Select value={editCategoryId} onValueChange={setEditCategoryId}>
+                    <SelectTrigger className="w-[140px] h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {activeCategories.map((cat) => (
+                        <SelectItem key={cat.id} value={cat.id} className="text-xs">
+                          {cat.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                ) : (
+                  <Badge variant="outline">{category?.name || "Unknown"}</Badge>
+                )}
               </div>
               <Separator />
               <div className="flex items-center justify-between">
@@ -285,7 +400,20 @@ const ModuleDetailPage = () => {
               <Separator />
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted-foreground">Status</span>
-                {module.isPublished ? (
+                {isEditingDetails ? (
+                  <Select 
+                    value={editIsPublished ? "published" : "draft"} 
+                    onValueChange={(v) => setEditIsPublished(v === "published")}
+                  >
+                    <SelectTrigger className="w-[140px] h-8 text-xs">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="draft" className="text-xs">Draft</SelectItem>
+                      <SelectItem value="published" className="text-xs">Published</SelectItem>
+                    </SelectContent>
+                  </Select>
+                ) : module.isPublished ? (
                   <Badge className="bg-success/10 text-success border-success/20">Published</Badge>
                 ) : (
                   <Badge variant="secondary">Draft</Badge>
@@ -339,13 +467,11 @@ const ModuleDetailPage = () => {
       </div>
 
       {/* Modals */}
-      <ModuleFormModal
-        open={isEditOpen}
-        onOpenChange={setIsEditOpen}
-        module={module}
-        categories={categories}
-        onSubmit={handleFormSubmit}
-        isLoading={isLoading}
+      <ThumbnailModal
+        open={isThumbnailModalOpen}
+        onOpenChange={setIsThumbnailModalOpen}
+        currentThumbnailUrl={module.thumbnailUrl}
+        onSave={saveThumbnail}
       />
 
       <DeleteModuleDialog

@@ -1,5 +1,7 @@
 export { AssignUsersModal } from "./AssignUsersModal";
 export { ThumbnailSelector } from "./ThumbnailSelector";
+export { ThumbnailModal } from "./ThumbnailModal";
+export { DescriptionEditor } from "./DescriptionEditor";
 export { ModuleStats } from "./ModuleStats";
 export { ModulesTable } from "./ModulesTable";
 export { ModuleFormModal } from "./ModuleFormModal";
