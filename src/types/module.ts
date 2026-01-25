@@ -57,6 +57,7 @@ export interface ModuleFormData {
   isPublished: boolean;
   file?: File;
   thumbnail?: File;
+  thumbnailUrl?: string;
 }
 
 export interface ModuleStats {

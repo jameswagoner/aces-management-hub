@@ -20,7 +20,6 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   Select,
   SelectContent,
@@ -29,6 +28,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { FileUploadZone } from "./FileUploadZone";
+import { ThumbnailSelector } from "./ThumbnailSelector";
 import { TrainingModule, ModuleCategory, ContentType } from "@/types/module";
 import { Video, FileText, Loader2 } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -48,7 +48,7 @@ interface ModuleFormModalProps {
   onOpenChange: (open: boolean) => void;
   module?: TrainingModule | null;
   categories: ModuleCategory[];
-  onSubmit: (data: ModuleFormValues & { file?: File; thumbnail?: File }, publish: boolean) => Promise<void>;
+  onSubmit: (data: ModuleFormValues & { file?: File; thumbnail?: File; thumbnailUrl?: string }, publish: boolean) => Promise<void>;
   isLoading?: boolean;
 }
 
@@ -62,6 +62,8 @@ export function ModuleFormModal({
 }: ModuleFormModalProps) {
   const [contentFile, setContentFile] = useState<File | null>(null);
   const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [selectedPresetThumbnail, setSelectedPresetThumbnail] = useState<string | null>(null);
+  const [presetThumbnailUrl, setPresetThumbnailUrl] = useState<string | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
 
   const form = useForm<ModuleFormValues>({
@@ -97,6 +99,8 @@ export function ModuleFormModal({
     }
     setContentFile(null);
     setThumbnailFile(null);
+    setSelectedPresetThumbnail(null);
+    setPresetThumbnailUrl(null);
   }, [module, form, open]);
 
   const handleSubmit = async (publish: boolean) => {
@@ -110,6 +114,7 @@ export function ModuleFormModal({
         isPublished: publish,
         file: contentFile || undefined,
         thumbnail: thumbnailFile || undefined,
+        thumbnailUrl: presetThumbnailUrl || undefined,
       },
       publish
     );
@@ -249,18 +254,29 @@ export function ModuleFormModal({
               )}
             </div>
 
-            {/* Thumbnail Upload (Video only) */}
+            {/* Thumbnail Selection (Video only) */}
             {contentType === "video" && (
               <div className="space-y-2">
-                <Label>Thumbnail (Optional)</Label>
-                <FileUploadZone
-                  accept=".jpg,.jpeg,.png,.webp"
-                  onFileSelect={setThumbnailFile}
-                  onFileRemove={() => setThumbnailFile(null)}
-                  selectedFile={thumbnailFile}
-                  label="Upload Thumbnail"
-                  description="Drag and drop or click to browse. Accepts JPG, PNG, WebP"
-                  compact
+                <Label>Thumbnail</Label>
+                <ThumbnailSelector
+                  selectedPreset={selectedPresetThumbnail}
+                  customFile={thumbnailFile}
+                  existingThumbnailUrl={module?.thumbnailUrl}
+                  onPresetSelect={(presetId, url) => {
+                    setSelectedPresetThumbnail(presetId);
+                    setPresetThumbnailUrl(url);
+                    setThumbnailFile(null);
+                  }}
+                  onCustomUpload={(file) => {
+                    setThumbnailFile(file);
+                    setSelectedPresetThumbnail(null);
+                    setPresetThumbnailUrl(null);
+                  }}
+                  onRemove={() => {
+                    setThumbnailFile(null);
+                    setSelectedPresetThumbnail(null);
+                    setPresetThumbnailUrl(null);
+                  }}
                 />
               </div>
             )}
