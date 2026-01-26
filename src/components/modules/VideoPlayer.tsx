@@ -15,25 +15,49 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
   const playerRef = useRef<Player | null>(null);
 
   const addQualitySelector = useCallback((player: Player) => {
-    // @ts-ignore - VHS qualityLevels API
-    const qualityLevels = player.qualityLevels?.();
-    if (!qualityLevels) return;
-
     const MenuButton = videojs.getComponent("MenuButton") as any;
     const MenuItem = videojs.getComponent("MenuItem") as any;
 
+    let representations: any[] = [];
+    let currentQuality = "auto";
+
+    const getRepresentations = () => {
+      try {
+        // @ts-ignore - VHS API
+        const tech = player.tech({ IWillNotUseThisInPlugins: true });
+        // @ts-ignore
+        const vhs = tech?.vhs;
+        if (vhs?.representations) {
+          return vhs.representations() || [];
+        }
+      } catch (e) {
+        console.log("VHS not ready yet");
+      }
+      return [];
+    };
+
     class QualityMenuItem extends MenuItem {
-      qualityLevel: any;
+      quality: any;
       
       constructor(p: Player, options: any) {
         super(p, { ...options, selectable: true, multiSelectable: false });
-        this.qualityLevel = options.qualityLevel;
+        this.quality = options.quality;
+        this.selected(options.selected || false);
       }
 
       handleClick() {
-        for (let i = 0; i < qualityLevels.length; i++) {
-          qualityLevels[i].enabled = this.qualityLevel === "auto" || qualityLevels[i] === this.qualityLevel;
+        currentQuality = this.quality;
+        const reps = getRepresentations();
+        
+        if (this.quality === "auto") {
+          reps.forEach((rep: any) => rep.enabled(true));
+        } else {
+          reps.forEach((rep: any) => {
+            rep.enabled(rep.height === this.quality);
+          });
         }
+        
+        // Update all menu items
         (this as any).parentComponent_.children().forEach((item: any) => {
           item.selected(item === this);
         });
@@ -41,22 +65,37 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
     }
 
     class QualityMenuButton extends MenuButton {
+      items: any[] = [];
+
       constructor(p: Player, options: any) {
         super(p, options);
         this.controlText("Quality");
         this.addClass("vjs-quality-selector");
-        qualityLevels.on("addqualitylevel", () => this.update());
       }
 
       createItems() {
-        const items: any[] = [
-          new QualityMenuItem(this.player_, { label: "Auto", qualityLevel: "auto", selected: true }),
-        ];
+        representations = getRepresentations();
+        const items: any[] = [];
         
-        const levels = Array.from(qualityLevels).sort((a: any, b: any) => b.height - a.height);
-        levels.forEach((level: any) => {
-          items.push(new QualityMenuItem(this.player_, { label: `${level.height}p`, qualityLevel: level }));
+        // Auto option
+        items.push(new QualityMenuItem(this.player_, { 
+          label: "Auto", 
+          quality: "auto", 
+          selected: currentQuality === "auto" 
+        }));
+        
+        // Sort by height descending and add quality options
+        const uniqueHeights = [...new Set(representations.map((r: any) => r.height))].sort((a, b) => b - a);
+        
+        uniqueHeights.forEach((height) => {
+          items.push(new QualityMenuItem(this.player_, { 
+            label: `${height}p`, 
+            quality: height,
+            selected: currentQuality === height
+          }));
         });
+
+        this.items = items;
         return items;
       }
 
@@ -65,8 +104,16 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
       }
     }
 
-    (videojs as any).registerComponent("QualityMenuButton", QualityMenuButton);
-    player.getChild("controlBar")?.addChild("QualityMenuButton", {}, 7);
+    // Register component once
+    if (!(videojs.getComponent("QualityMenuButton"))) {
+      (videojs as any).registerComponent("QualityMenuButton", QualityMenuButton);
+    }
+
+    // Add quality button immediately - it will populate items dynamically when clicked
+    const controlBar = player.getChild("controlBar");
+    if (controlBar && !controlBar.getChild("QualityMenuButton")) {
+      controlBar.addChild("QualityMenuButton", {}, 7);
+    }
   }, []);
 
   useEffect(() => {
@@ -92,7 +139,8 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
 
       player.ready(() => {
         if (src.includes(".m3u8")) {
-          addQualitySelector(player);
+          // Small delay to ensure control bar is initialized
+          setTimeout(() => addQualitySelector(player), 100);
         }
       });
     }
