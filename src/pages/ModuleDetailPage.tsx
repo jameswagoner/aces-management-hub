@@ -23,6 +23,7 @@ import { TranscodingStatus } from "@/components/modules";
 import { ThumbnailModal } from "@/components/modules/ThumbnailModal";
 import { DescriptionEditor } from "@/components/modules/DescriptionEditor";
 import { FileUploadZone } from "@/components/modules/FileUploadZone";
+import VideoPlayer from "@/components/modules/VideoPlayer";
 import { useModules } from "@/hooks/useModules";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
@@ -213,16 +214,11 @@ const ModuleDetailPage = () => {
                 />
               ) : module.contentType === "video" ? (
                 module.transcodingStatus === "completed" ? (
-                  <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
-                    <video
-                      controls
-                      className="w-full h-full rounded-lg"
-                      poster={module.thumbnailUrl}
-                    >
-                      <source src="#" type="video/mp4" />
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
+                  <VideoPlayer
+                    src="#"
+                    poster={module.thumbnailUrl}
+                    className="w-full"
+                  />
                 ) : (
                   <div className="aspect-video bg-muted rounded-lg flex flex-col items-center justify-center gap-4">
                     <TranscodingStatus

@@ -1,0 +1,253 @@
+/* Video.js Custom Theme - Matching Application Design System */
+
+.vjs-themed {
+  /* Font */
+  font-family: 'Work Sans', system-ui, sans-serif;
+}
+
+/* Control bar background */
+.vjs-themed .vjs-control-bar {
+  background: linear-gradient(to top, hsl(220 25% 12% / 0.9), hsl(220 25% 12% / 0.7));
+  height: 3.5em;
+  padding: 0 0.5em;
+}
+
+/* Big play button */
+.vjs-themed .vjs-big-play-button {
+  background: linear-gradient(135deg, hsl(25 95% 50%), hsl(38 92% 50%));
+  border: none;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  font-size: 2.5em;
+  top: 50%;
+  left: 50%;
+  margin-top: -40px;
+  margin-left: -40px;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 25px -5px hsl(25 95% 50% / 0.4);
+}
+
+.vjs-themed:hover .vjs-big-play-button {
+  background: linear-gradient(135deg, hsl(25 95% 45%), hsl(38 92% 45%));
+  transform: scale(1.1);
+  box-shadow: 0 12px 30px -5px hsl(25 95% 50% / 0.5);
+}
+
+.vjs-themed .vjs-big-play-button .vjs-icon-placeholder:before {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Progress bar */
+.vjs-themed .vjs-progress-control {
+  position: absolute;
+  bottom: 3em;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 0.5em;
+  padding: 0 1em;
+}
+
+.vjs-themed .vjs-progress-holder {
+  margin: 0;
+  height: 0.4em;
+  border-radius: 0.2em;
+  background: hsl(0 0% 100% / 0.2);
+}
+
+.vjs-themed .vjs-load-progress {
+  background: hsl(0 0% 100% / 0.3);
+  border-radius: 0.2em;
+}
+
+.vjs-themed .vjs-load-progress div {
+  background: hsl(0 0% 100% / 0.3);
+}
+
+.vjs-themed .vjs-play-progress {
+  background: linear-gradient(90deg, hsl(25 95% 50%), hsl(38 92% 50%));
+  border-radius: 0.2em;
+}
+
+.vjs-themed .vjs-play-progress:before {
+  content: '';
+  position: absolute;
+  right: -0.5em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1em;
+  height: 1em;
+  background: hsl(0 0% 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 8px hsl(220 25% 12% / 0.3);
+}
+
+/* Slider hover state */
+.vjs-themed .vjs-slider:focus {
+  box-shadow: 0 0 0 2px hsl(25 95% 50% / 0.5);
+}
+
+/* Control buttons */
+.vjs-themed .vjs-button > .vjs-icon-placeholder:before {
+  font-size: 1.6em;
+  line-height: 1.8em;
+}
+
+.vjs-themed .vjs-control:hover {
+  color: hsl(25 95% 50%);
+}
+
+.vjs-themed .vjs-control:focus {
+  text-shadow: 0 0 1em hsl(25 95% 50%);
+}
+
+/* Time display */
+.vjs-themed .vjs-time-control {
+  font-size: 0.9em;
+  font-weight: 500;
+  padding: 0 0.5em;
+}
+
+.vjs-themed .vjs-current-time,
+.vjs-themed .vjs-duration {
+  display: block;
+}
+
+.vjs-themed .vjs-time-divider {
+  display: block;
+  padding: 0;
+  min-width: 0.5em;
+}
+
+/* Volume control */
+.vjs-themed .vjs-volume-bar {
+  background: hsl(0 0% 100% / 0.3);
+  border-radius: 0.2em;
+  margin: 1.35em 0.45em;
+}
+
+.vjs-themed .vjs-volume-level {
+  background: linear-gradient(90deg, hsl(25 95% 50%), hsl(38 92% 50%));
+  border-radius: 0.2em;
+}
+
+.vjs-themed .vjs-volume-level:before {
+  content: '';
+  right: -0.4em;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.8em;
+  height: 0.8em;
+  background: hsl(0 0% 100%);
+  border-radius: 50%;
+}
+
+/* Playback rate menu */
+.vjs-themed .vjs-playback-rate .vjs-playback-rate-value {
+  font-size: 1em;
+  line-height: 3.5em;
+  font-weight: 600;
+}
+
+/* Quality selector and menus */
+.vjs-themed .vjs-menu-button-popup .vjs-menu {
+  background: hsl(220 25% 12% / 0.95);
+  border: 1px solid hsl(0 0% 100% / 0.1);
+  border-radius: 0.5em;
+  padding: 0.25em 0;
+  margin-bottom: 1.5em;
+}
+
+.vjs-themed .vjs-menu-button-popup .vjs-menu .vjs-menu-content {
+  max-height: 15em;
+}
+
+.vjs-themed .vjs-menu li {
+  padding: 0.5em 1.5em;
+  font-size: 0.9em;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.vjs-themed .vjs-menu li:hover,
+.vjs-themed .vjs-menu li:focus {
+  background: hsl(25 95% 50% / 0.2);
+  color: hsl(0 0% 100%);
+}
+
+.vjs-themed .vjs-menu li.vjs-selected,
+.vjs-themed .vjs-menu li.vjs-selected:hover {
+  background: linear-gradient(135deg, hsl(25 95% 50%), hsl(38 92% 50%));
+  color: hsl(0 0% 100%);
+}
+
+/* Quality selector button */
+.vjs-themed .vjs-quality-selector .vjs-icon-placeholder:before {
+  content: 'HD';
+  font-family: 'Work Sans', system-ui, sans-serif;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+/* Loading spinner */
+.vjs-themed .vjs-loading-spinner {
+  border: 4px solid hsl(0 0% 100% / 0.2);
+  border-top-color: hsl(25 95% 50%);
+}
+
+.vjs-themed .vjs-loading-spinner:before,
+.vjs-themed .vjs-loading-spinner:after {
+  display: none;
+}
+
+/* Poster styling */
+.vjs-themed .vjs-poster {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Error display */
+.vjs-themed .vjs-error-display {
+  background: hsl(220 25% 12% / 0.9);
+}
+
+.vjs-themed .vjs-error-display:before {
+  color: hsl(0 84% 50%);
+}
+
+/* Fullscreen button */
+.vjs-themed.vjs-fullscreen .vjs-big-play-button {
+  display: none;
+}
+
+/* Captions/subtitles styling */
+.vjs-themed .vjs-text-track-display > div > div > div {
+  font-family: 'Work Sans', system-ui, sans-serif !important;
+  background: hsl(220 25% 12% / 0.85) !important;
+  border-radius: 0.25em;
+  padding: 0.2em 0.5em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .vjs-themed .vjs-big-play-button {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    margin-top: -30px;
+    margin-left: -30px;
+    font-size: 2em;
+  }
+  
+  .vjs-themed .vjs-control-bar {
+    height: 3em;
+  }
+  
+  .vjs-themed .vjs-progress-control {
+    bottom: 2.5em;
+  }
+}

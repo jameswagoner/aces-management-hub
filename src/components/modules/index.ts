@@ -10,3 +10,4 @@ export { TranscodingStatus } from "./TranscodingStatus";
 export { FileUploadZone } from "./FileUploadZone";
 export { CategoryList } from "./CategoryList";
 export { BulkActionsBar } from "./BulkActionsBar";
+export { default as VideoPlayer } from "./VideoPlayer";
