@@ -215,7 +215,7 @@ const ModuleDetailPage = () => {
               ) : module.contentType === "video" ? (
                 module.transcodingStatus === "completed" ? (
                   <VideoPlayer
-                    src="#"
+                    src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
                     poster={module.thumbnailUrl}
                     className="w-full"
                   />
