@@ -1,12 +1,8 @@
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useCallback } from "react";
 import videojs from "video.js";
 import Player from "video.js/dist/types/player";
 import "video.js/dist/video-js.css";
 import "./video-player-theme.css";
-
-// Import quality plugins
-import "videojs-contrib-quality-levels";
-import "videojs-hls-quality-selector";
 
 interface VideoPlayerProps {
   src: string;
@@ -18,8 +14,62 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
   const videoRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<Player | null>(null);
 
+  const addQualitySelector = useCallback((player: Player) => {
+    // @ts-ignore - VHS qualityLevels API
+    const qualityLevels = player.qualityLevels?.();
+    if (!qualityLevels) return;
+
+    const MenuButton = videojs.getComponent("MenuButton") as any;
+    const MenuItem = videojs.getComponent("MenuItem") as any;
+
+    class QualityMenuItem extends MenuItem {
+      qualityLevel: any;
+      
+      constructor(p: Player, options: any) {
+        super(p, { ...options, selectable: true, multiSelectable: false });
+        this.qualityLevel = options.qualityLevel;
+      }
+
+      handleClick() {
+        for (let i = 0; i < qualityLevels.length; i++) {
+          qualityLevels[i].enabled = this.qualityLevel === "auto" || qualityLevels[i] === this.qualityLevel;
+        }
+        (this as any).parentComponent_.children().forEach((item: any) => {
+          item.selected(item === this);
+        });
+      }
+    }
+
+    class QualityMenuButton extends MenuButton {
+      constructor(p: Player, options: any) {
+        super(p, options);
+        this.controlText("Quality");
+        this.addClass("vjs-quality-selector");
+        qualityLevels.on("addqualitylevel", () => this.update());
+      }
+
+      createItems() {
+        const items: any[] = [
+          new QualityMenuItem(this.player_, { label: "Auto", qualityLevel: "auto", selected: true }),
+        ];
+        
+        const levels = Array.from(qualityLevels).sort((a: any, b: any) => b.height - a.height);
+        levels.forEach((level: any) => {
+          items.push(new QualityMenuItem(this.player_, { label: `${level.height}p`, qualityLevel: level }));
+        });
+        return items;
+      }
+
+      buildCSSClass() {
+        return `vjs-quality-selector ${super.buildCSSClass()}`;
+      }
+    }
+
+    (videojs as any).registerComponent("QualityMenuButton", QualityMenuButton);
+    player.getChild("controlBar")?.addChild("QualityMenuButton", {}, 7);
+  }, []);
+
   useEffect(() => {
-    // Make sure Video.js player is only initialized once
     if (!playerRef.current && videoRef.current) {
       const videoElement = document.createElement("video-js");
       videoElement.classList.add("vjs-big-play-centered", "vjs-themed");
@@ -38,34 +88,18 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
             type: src.includes(".m3u8") ? "application/x-mpegURL" : "video/mp4",
           },
         ],
-        html5: {
-          vhs: {
-            overrideNative: true,
-          },
-          nativeVideoTracks: false,
-          nativeAudioTracks: false,
-          nativeTextTracks: false,
-        },
       }));
 
-      // Initialize HLS quality selector if the source is HLS
-      if (src.includes(".m3u8")) {
-        // @ts-ignore - Plugin types not included
-        player.hlsQualitySelector({
-          displayCurrentQuality: true,
-        });
-      }
-
       player.ready(() => {
-        console.log("Video.js player is ready");
+        if (src.includes(".m3u8")) {
+          addQualitySelector(player);
+        }
       });
     }
-  }, [src, poster]);
+  }, [src, poster, addQualitySelector]);
 
-  // Dispose the Video.js player when the component unmounts
   useEffect(() => {
     const player = playerRef.current;
-
     return () => {
       if (player && !player.isDisposed()) {
         player.dispose();
@@ -74,7 +108,6 @@ const VideoPlayer = ({ src, poster, className = "" }: VideoPlayerProps) => {
     };
   }, []);
 
-  // Update source when it changes
   useEffect(() => {
     const player = playerRef.current;
     if (player) {
