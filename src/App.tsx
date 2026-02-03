@@ -9,6 +9,8 @@ import ClientsPage from "./pages/ClientsPage";
 import ClientDetailPage from "./pages/ClientDetailPage";
 import ModulesPage from "./pages/ModulesPage";
 import ModuleDetailPage from "./pages/ModuleDetailPage";
+import FormsPage from "./pages/FormsPage";
+import FormBuilderPage from "./pages/FormBuilderPage";
 import SettingsPage from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
@@ -35,6 +37,8 @@ const App = () => (
                 <Route path="/clients/:id" element={<ClientDetailPage />} />
                 <Route path="/modules" element={<ModulesPage />} />
                 <Route path="/modules/:id" element={<ModuleDetailPage />} />
+                <Route path="/forms" element={<FormsPage />} />
+                <Route path="/forms/:id" element={<FormBuilderPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
