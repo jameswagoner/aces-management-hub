@@ -103,15 +103,15 @@ import { Question } from "@/types/video";
        <Card className="overflow-hidden">
          <div className="grid md:grid-cols-2 gap-0">
            {/* PDF Preview */}
-           <div className="bg-muted/30 p-6 border-r border-border">
-             <div className="flex items-center gap-2 mb-4">
+          <div className="bg-muted/30 p-4 border-r border-border">
+            <div className="flex items-center gap-2 mb-3">
                <FileText className="h-5 w-5 text-primary" />
                <h3 className="font-semibold">PDF File</h3>
              </div>
              {pdf.pdf_path && !pdfFile ? (
-               <div className="space-y-4">
-                 <div className="rounded-lg bg-muted aspect-[4/3] flex items-center justify-center">
-                   <FileText className="h-20 w-20 text-muted-foreground" />
+              <div className="space-y-3">
+                <div className="rounded-lg bg-muted h-24 flex items-center justify-center">
+                  <FileText className="h-10 w-10 text-muted-foreground" />
                  </div>
                  <p className="text-sm text-muted-foreground truncate">{pdf.pdf_path}</p>
                  <FileUploadZone
@@ -134,22 +134,23 @@ import { Question } from "@/types/video";
                  selectedFile={pdfFile}
                  label="Upload PDF"
                  description="PDF files only (max 50MB)"
+                compact
                />
              )}
            </div>
 
            {/* Thumbnail */}
-           <div className="p-6">
-             <div className="flex items-center gap-2 mb-4">
+          <div className="p-4">
+            <div className="flex items-center gap-2 mb-3">
                <Image className="h-5 w-5 text-primary" />
                <h3 className="font-semibold">Thumbnail</h3>
              </div>
              {pdf.thumbnail_path && !thumbnailFile ? (
-               <div className="space-y-4">
+              <div className="space-y-3">
                  <img
                    src={pdf.thumbnail_path}
                    alt="Thumbnail"
-                   className="w-full rounded-lg object-cover aspect-[4/3]"
+                  className="w-full max-w-[200px] rounded-lg object-cover aspect-video"
                  />
                  <FileUploadZone
                    accept=".jpg,.jpeg,.png,.webp"
@@ -163,9 +164,9 @@ import { Question } from "@/types/video";
                  />
                </div>
              ) : (
-               <div className="space-y-4">
-                 <div className="rounded-lg bg-muted aspect-[4/3] flex items-center justify-center">
-                   <Image className="h-20 w-20 text-muted-foreground" />
+              <div className="space-y-3">
+                <div className="rounded-lg bg-muted h-24 w-full max-w-[200px] flex items-center justify-center">
+                  <Image className="h-10 w-10 text-muted-foreground" />
                  </div>
                  <FileUploadZone
                    accept=".jpg,.jpeg,.png,.webp"
