@@ -8,7 +8,14 @@
  function loadModules(): Module[] {
    try {
      const stored = localStorage.getItem(STORAGE_KEY);
-     return stored ? JSON.parse(stored) : [];
+    if (!stored) return [];
+    
+    // Migrate existing modules to include thumbnail_path if missing
+    const modules = JSON.parse(stored) as Module[];
+    return modules.map(m => ({
+      ...m,
+      thumbnail_path: m.thumbnail_path ?? null,
+    }));
    } catch {
      return [];
    }
