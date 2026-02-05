@@ -181,7 +181,7 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
             <Card>
               <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="text-base">Thumbnail</CardTitle>
-                {module.thumbnail_path && !isReplacingThumbnail && (
+                {(module.thumbnail_path || thumbnailFile) && !isReplacingThumbnail && (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -198,7 +198,6 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
                     size="sm"
                     onClick={() => {
                       setIsReplacingThumbnail(false);
-                      setThumbnailFile(null);
                     }}
                     className="h-8 text-xs"
                   >
@@ -208,9 +207,9 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
                 )}
               </CardHeader>
               <CardContent>
-                {module.thumbnail_path && !isReplacingThumbnail ? (
+                {(module.thumbnail_path || thumbnailFile) && !isReplacingThumbnail ? (
                   <img
-                    src={module.thumbnail_path}
+                    src={thumbnailFile ? URL.createObjectURL(thumbnailFile) : module.thumbnail_path!}
                     alt="Thumbnail"
                     className="h-24 w-auto rounded-lg object-cover"
                   />
