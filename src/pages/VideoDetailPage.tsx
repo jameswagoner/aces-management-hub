@@ -1,6 +1,6 @@
  import { useState, useEffect } from "react";
  import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-react";
+import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X, Play } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Input } from "@/components/ui/input";
@@ -8,6 +8,12 @@ import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-
  import { Textarea } from "@/components/ui/textarea";
  import { Switch } from "@/components/ui/switch";
  import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
  import { FileUploadZone } from "@/components/modules/FileUploadZone";
  import { QuestionEditor, ClientAssignmentSelect } from "@/components/content";
  import { DeleteVideoDialog } from "@/components/videos";
@@ -43,6 +49,7 @@ import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-
    const [showDelete, setShowDelete] = useState(false);
   const [isReplacingVideo, setIsReplacingVideo] = useState(false);
   const [isReplacingThumbnail, setIsReplacingThumbnail] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
  
    useEffect(() => {
      if (video) {
@@ -144,68 +151,6 @@ import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-
        <div className="grid gap-6 lg:grid-cols-3">
          {/* Main Content */}
          <div className="space-y-6 lg:col-span-2">
-            {/* Video */}
-           <Card>
-              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
-                <CardTitle className="text-base">Video</CardTitle>
-                <div className="flex items-center gap-2">
-                  {video.transcoding_status === 'failed' && (
-                    <Button variant="outline" size="sm" onClick={handleRetryTranscoding} className="h-8 text-xs">
-                      Retry
-                    </Button>
-                  )}
-                  {video.video_path && !isReplacingVideo && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsReplacingVideo(true)}
-                      className="h-8 text-xs"
-                    >
-                      <Upload className="mr-1 h-3 w-3" />
-                      Replace
-                    </Button>
-                  )}
-                  {isReplacingVideo && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setIsReplacingVideo(false);
-                        setVideoFile(null);
-                      }}
-                      className="h-8 text-xs"
-                    >
-                      <X className="mr-1 h-3 w-3" />
-                      Cancel
-                    </Button>
-                  )}
-                </div>
-             </CardHeader>
-              <CardContent>
-                {video.video_path && !isReplacingVideo ? (
-                  <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
-                    <Video className="h-8 w-8 text-muted-foreground shrink-0" />
-                    <p className="text-sm text-muted-foreground truncate">{video.video_path}</p>
-                  </div>
-                ) : (
-                  <FileUploadZone
-                    accept=".mp4,.mov,.avi,.webm"
-                    onFileSelect={(file) => {
-                      setVideoFile(file);
-                      setIsReplacingVideo(false);
-                    }}
-                    onFileRemove={() => {
-                      setVideoFile(null);
-                    }}
-                    selectedFile={videoFile}
-                    label="Upload Video"
-                    description="MP4, MOV, AVI, or WebM (max 500MB)"
-                    compact
-                 />
-                )}
-             </CardContent>
-           </Card>
- 
             {/* Basic Info */}
            <Card>
               <CardHeader>
@@ -247,6 +192,79 @@ import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-
  
          {/* Sidebar */}
          <div className="space-y-6">
+            {/* Video */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Video</CardTitle>
+                <div className="flex items-center gap-2">
+                  {video.transcoding_status === 'failed' && (
+                    <Button variant="outline" size="sm" onClick={handleRetryTranscoding} className="h-8 text-xs">
+                      Retry
+                    </Button>
+                  )}
+                  {video.video_path && !isReplacingVideo && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsReplacingVideo(true)}
+                      className="h-8 text-xs"
+                    >
+                      <Upload className="mr-1 h-3 w-3" />
+                      Replace
+                    </Button>
+                  )}
+                  {isReplacingVideo && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setIsReplacingVideo(false);
+                        setVideoFile(null);
+                      }}
+                      className="h-8 text-xs"
+                    >
+                      <X className="mr-1 h-3 w-3" />
+                      Cancel
+                    </Button>
+                  )}
+                </div>
+              </CardHeader>
+              <CardContent>
+                {video.video_path && !isReplacingVideo ? (
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
+                      <Video className="h-8 w-8 text-muted-foreground shrink-0" />
+                      <p className="text-sm text-muted-foreground truncate flex-1">{video.video_path}</p>
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowPreview(true)}
+                      className="w-full"
+                    >
+                      <Play className="mr-2 h-4 w-4" />
+                      Preview Video
+                    </Button>
+                  </div>
+                ) : (
+                  <FileUploadZone
+                    accept=".mp4,.mov,.avi,.webm"
+                    onFileSelect={(file) => {
+                      setVideoFile(file);
+                      setIsReplacingVideo(false);
+                    }}
+                    onFileRemove={() => {
+                      setVideoFile(null);
+                    }}
+                    selectedFile={videoFile}
+                    label="Upload Video"
+                    description="MP4, MOV, AVI, or WebM (max 500MB)"
+                    compact
+                  />
+                )}
+              </CardContent>
+            </Card>
+
             {/* Thumbnail */}
             <Card>
               <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
@@ -353,6 +371,31 @@ import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-
          video={video}
          onConfirm={handleDelete}
        />
+
+        {/* Video Preview Modal */}
+        <Dialog open={showPreview} onOpenChange={setShowPreview}>
+          <DialogContent className="max-w-4xl p-0 overflow-hidden">
+            <DialogHeader className="p-4 pb-0">
+              <DialogTitle>{video.title}</DialogTitle>
+            </DialogHeader>
+            <div className="p-4 pt-2">
+              {video.video_path ? (
+                <video
+                  src={video.video_path}
+                  controls
+                  autoPlay
+                  className="w-full rounded-lg aspect-video bg-black"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              ) : (
+                <div className="flex items-center justify-center aspect-video bg-muted rounded-lg">
+                  <p className="text-muted-foreground">No video available</p>
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
      </div>
    );
  };
