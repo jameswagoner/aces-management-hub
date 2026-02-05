@@ -10,7 +10,7 @@
    SelectTrigger,
    SelectValue,
  } from "@/components/ui/select";
- import { SearchInput, DataTablePagination } from "@/components/shared";
+import { SearchInput, DataTablePagination, BulkActionsDropdown } from "@/components/shared";
  import { NewModulesTable, DeleteNewModuleDialog } from "@/components/newmodules";
  import { useNewModules } from "@/hooks/useNewModules";
  import { useDataTable } from "@/hooks/useDataTable";
@@ -20,7 +20,7 @@
  const NewModulesPage = () => {
    const navigate = useNavigate();
    const { toast } = useToast();
-   const { modules, deleteModule } = useNewModules();
+  const { modules, deleteModule, bulkUpdateModules, bulkDeleteModules } = useNewModules();
  
    const [deletingModule, setDeletingModule] = useState<Module | null>(null);
    
@@ -58,6 +58,7 @@
      toggleRowSelection,
      toggleAllSelection,
      isAllSelected,
+    clearSelection,
    } = useDataTable<Module>({
      data: filteredModules,
      searchKeys: ["title"],
@@ -87,6 +88,36 @@
      }
    };
  
+  const handleBulkMarkPublished = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdateModules(ids, { is_published: true });
+    toast({
+      title: "Modules updated",
+      description: `${ids.length} modules marked as published.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkMarkGlobal = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdateModules(ids, { is_global: true });
+    toast({
+      title: "Modules updated",
+      description: `${ids.length} modules marked as global.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkDelete = () => {
+    const ids = Array.from(selectedRows);
+    bulkDeleteModules(ids);
+    toast({
+      title: "Modules deleted",
+      description: `${ids.length} modules have been deleted.`,
+    });
+    clearSelection();
+  };
+
    return (
      <div className="space-y-6">
        {/* Header */}
@@ -162,6 +193,14 @@
                  <SelectItem value="client">Client-specific</SelectItem>
                </SelectContent>
              </Select>
+
+              <BulkActionsDropdown
+                selectedCount={selectedRows.size}
+                onMarkPublished={handleBulkMarkPublished}
+                onMarkGlobal={handleBulkMarkGlobal}
+                onDelete={handleBulkDelete}
+                itemLabel="modules"
+              />
            </div>
          </CardContent>
        </Card>

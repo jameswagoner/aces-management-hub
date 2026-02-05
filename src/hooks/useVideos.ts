@@ -154,6 +154,29 @@
      return videos.find((v) => v.id === id);
    }, [videos]);
  
+  const bulkUpdateVideos = useCallback((ids: string[], data: Partial<Pick<Video, 'is_published' | 'is_global'>>): void => {
+    const existing = loadVideos();
+    const updated = existing.map((v) => {
+      if (ids.includes(v.id)) {
+        return {
+          ...v,
+          ...data,
+          client_ids: data.is_global ? [] : v.client_ids,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      return v;
+    });
+    saveVideos(updated);
+    setVideos(updated);
+  }, []);
+
+  const bulkDeleteVideos = useCallback((ids: string[]): void => {
+    const updated = loadVideos().filter((v) => !ids.includes(v.id));
+    saveVideos(updated);
+    setVideos(updated);
+  }, []);
+
    return {
      videos,
      loading,
@@ -162,5 +185,7 @@
      deleteVideo,
      retryTranscoding,
      getVideo,
+    bulkUpdateVideos,
+    bulkDeleteVideos,
    };
  }

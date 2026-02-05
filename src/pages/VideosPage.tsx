@@ -10,7 +10,7 @@
    SelectTrigger,
    SelectValue,
  } from "@/components/ui/select";
- import { SearchInput, DataTablePagination } from "@/components/shared";
+import { SearchInput, DataTablePagination, BulkActionsDropdown } from "@/components/shared";
  import { VideosTable, DeleteVideoDialog } from "@/components/videos";
  import { useVideos } from "@/hooks/useVideos";
  import { useDataTable } from "@/hooks/useDataTable";
@@ -20,7 +20,7 @@
  const VideosPage = () => {
    const navigate = useNavigate();
    const { toast } = useToast();
-   const { videos, deleteVideo, retryTranscoding } = useVideos();
+  const { videos, deleteVideo, retryTranscoding, bulkUpdateVideos, bulkDeleteVideos } = useVideos();
  
    const [deletingVideo, setDeletingVideo] = useState<VideoType | null>(null);
    
@@ -60,6 +60,7 @@
      toggleRowSelection,
      toggleAllSelection,
      isAllSelected,
+    clearSelection,
    } = useDataTable<VideoType>({
      data: filteredVideos,
      searchKeys: ["title"],
@@ -97,6 +98,36 @@
      });
    };
  
+  const handleBulkMarkPublished = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdateVideos(ids, { is_published: true });
+    toast({
+      title: "Videos updated",
+      description: `${ids.length} videos marked as published.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkMarkGlobal = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdateVideos(ids, { is_global: true });
+    toast({
+      title: "Videos updated",
+      description: `${ids.length} videos marked as global.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkDelete = () => {
+    const ids = Array.from(selectedRows);
+    bulkDeleteVideos(ids);
+    toast({
+      title: "Videos deleted",
+      description: `${ids.length} videos have been deleted.`,
+    });
+    clearSelection();
+  };
+
    return (
      <div className="space-y-6">
        {/* Header */}
@@ -191,6 +222,14 @@
                  <SelectItem value="failed">Failed</SelectItem>
                </SelectContent>
              </Select>
+
+              <BulkActionsDropdown
+                selectedCount={selectedRows.size}
+                onMarkPublished={handleBulkMarkPublished}
+                onMarkGlobal={handleBulkMarkGlobal}
+                onDelete={handleBulkDelete}
+                itemLabel="videos"
+              />
            </div>
          </CardContent>
        </Card>

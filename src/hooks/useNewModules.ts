@@ -209,6 +209,29 @@
      setModules(updated);
    }, []);
  
+  const bulkUpdateModules = useCallback((ids: string[], data: Partial<Pick<Module, 'is_published' | 'is_global'>>): void => {
+    const existing = loadModules();
+    const updated = existing.map((m) => {
+      if (ids.includes(m.id)) {
+        return {
+          ...m,
+          ...data,
+          client_ids: data.is_global ? [] : m.client_ids,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      return m;
+    });
+    saveModules(updated);
+    setModules(updated);
+  }, []);
+
+  const bulkDeleteModules = useCallback((ids: string[]): void => {
+    const updated = loadModules().filter((m) => !ids.includes(m.id));
+    saveModules(updated);
+    setModules(updated);
+  }, []);
+
    return {
      modules,
      loading,
@@ -217,5 +240,7 @@
      deleteModule,
      getModule,
      refreshModuleSteps,
+    bulkUpdateModules,
+    bulkDeleteModules,
    };
  }

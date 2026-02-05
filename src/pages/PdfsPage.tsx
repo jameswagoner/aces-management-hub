@@ -10,7 +10,7 @@
    SelectTrigger,
    SelectValue,
  } from "@/components/ui/select";
- import { SearchInput, DataTablePagination } from "@/components/shared";
+import { SearchInput, DataTablePagination, BulkActionsDropdown } from "@/components/shared";
  import { PdfsTable, DeletePdfDialog } from "@/components/pdfs";
  import { usePdfs } from "@/hooks/usePdfs";
  import { useDataTable } from "@/hooks/useDataTable";
@@ -20,7 +20,7 @@
  const PdfsPage = () => {
    const navigate = useNavigate();
    const { toast } = useToast();
-   const { pdfs, deletePdf } = usePdfs();
+  const { pdfs, deletePdf, bulkUpdatePdfs, bulkDeletePdfs } = usePdfs();
  
    const [deletingPdf, setDeletingPdf] = useState<Pdf | null>(null);
    
@@ -58,6 +58,7 @@
      toggleRowSelection,
      toggleAllSelection,
      isAllSelected,
+    clearSelection,
    } = useDataTable<Pdf>({
      data: filteredPdfs,
      searchKeys: ["title"],
@@ -87,6 +88,36 @@
      }
    };
  
+  const handleBulkMarkPublished = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdatePdfs(ids, { is_published: true });
+    toast({
+      title: "PDFs updated",
+      description: `${ids.length} PDFs marked as published.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkMarkGlobal = () => {
+    const ids = Array.from(selectedRows);
+    bulkUpdatePdfs(ids, { is_global: true });
+    toast({
+      title: "PDFs updated",
+      description: `${ids.length} PDFs marked as global.`,
+    });
+    clearSelection();
+  };
+
+  const handleBulkDelete = () => {
+    const ids = Array.from(selectedRows);
+    bulkDeletePdfs(ids);
+    toast({
+      title: "PDFs deleted",
+      description: `${ids.length} PDFs have been deleted.`,
+    });
+    clearSelection();
+  };
+
    return (
      <div className="space-y-6">
        {/* Header */}
@@ -162,6 +193,14 @@
                  <SelectItem value="client">Client-specific</SelectItem>
                </SelectContent>
              </Select>
+
+              <BulkActionsDropdown
+                selectedCount={selectedRows.size}
+                onMarkPublished={handleBulkMarkPublished}
+                onMarkGlobal={handleBulkMarkGlobal}
+                onDelete={handleBulkDelete}
+                itemLabel="PDFs"
+              />
            </div>
          </CardContent>
        </Card>
