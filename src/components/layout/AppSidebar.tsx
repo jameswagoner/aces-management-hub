@@ -2,10 +2,12 @@ import {
   Home, 
   Building2,
   ChevronLeft,
-  Shield,
-  BookOpen,
+   Shield,
+   Video,
+   FileText,
+   Layers,
   Settings,
-  FileText,
+   ClipboardList,
 } from "lucide-react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
@@ -25,8 +27,10 @@ import { cn } from "@/lib/utils";
 const menuItems = [
   { title: "Dashboard", url: "/", icon: Home },
   { title: "Clients", url: "/clients", icon: Building2 },
-  { title: "Training Modules", url: "/modules", icon: BookOpen },
-  { title: "Forms", url: "/forms", icon: FileText },
+   { title: "Videos", url: "/videos", icon: Video },
+   { title: "PDFs", url: "/pdfs", icon: FileText },
+   { title: "Modules", url: "/modules", icon: Layers },
+   { title: "Forms", url: "/forms", icon: ClipboardList },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 export function AppSidebar() {

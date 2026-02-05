@@ -26,6 +26,7 @@ interface UseDataTableReturn<T> {
   pageSize: number;
   setPageSize: (size: number) => void;
   totalPages: number;
+   totalItems: number;
   selectedRows: Set<string>;
   toggleRowSelection: (id: string) => void;
   toggleAllSelection: () => void;
@@ -127,6 +128,7 @@ export function useDataTable<T extends { id: string }>({
     pageSize,
     setPageSize,
     totalPages,
+     totalItems: filteredData.length,
     selectedRows,
     toggleRowSelection,
     toggleAllSelection,
