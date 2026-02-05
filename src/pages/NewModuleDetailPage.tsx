@@ -1,6 +1,6 @@
  import { useState, useEffect } from "react";
  import { useParams, useNavigate } from "react-router-dom";
- import { ArrowLeft, Save, Trash2, Layers, Globe, Users } from "lucide-react";
+import { ArrowLeft, Save, Trash2, Layers, Globe, Users, Upload, X } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Input } from "@/components/ui/input";
@@ -8,6 +8,7 @@
  import { Textarea } from "@/components/ui/textarea";
  import { Switch } from "@/components/ui/switch";
  import { Badge } from "@/components/ui/badge";
+import { FileUploadZone } from "@/components/modules/FileUploadZone";
  import { StepsBuilder, ClientAssignmentSelect } from "@/components/content";
  import { DeleteNewModuleDialog } from "@/components/newmodules";
  import { useNewModules } from "@/hooks/useNewModules";
@@ -34,6 +35,8 @@
    const [steps, setSteps] = useState<{ steppable_type: 'Video' | 'Pdf'; steppable_id: string }[]>([]);
    const [clientIds, setClientIds] = useState<string[]>([]);
    const [showDelete, setShowDelete] = useState(false);
+  const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
+  const [isReplacingThumbnail, setIsReplacingThumbnail] = useState(false);
  
    useEffect(() => {
      if (module) {
@@ -174,6 +177,63 @@
  
          {/* Sidebar */}
          <div className="space-y-6">
+            {/* Thumbnail */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Thumbnail</CardTitle>
+                {module.thumbnail_path && !isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsReplacingThumbnail(true)}
+                    className="h-8 text-xs"
+                  >
+                    <Upload className="mr-1 h-3 w-3" />
+                    Replace
+                  </Button>
+                )}
+                {isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setIsReplacingThumbnail(false);
+                      setThumbnailFile(null);
+                    }}
+                    className="h-8 text-xs"
+                  >
+                    <X className="mr-1 h-3 w-3" />
+                    Cancel
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {module.thumbnail_path && !isReplacingThumbnail ? (
+                  <img
+                    src={module.thumbnail_path}
+                    alt="Thumbnail"
+                    className="h-24 w-auto rounded-lg object-cover"
+                  />
+                ) : (
+                  <FileUploadZone
+                    accept=".jpg,.jpeg,.png,.webp"
+                    maxSize={5 * 1024 * 1024}
+                    onFileSelect={(file) => {
+                      setThumbnailFile(file);
+                      setIsReplacingThumbnail(false);
+                    }}
+                    onFileRemove={() => {
+                      setThumbnailFile(null);
+                    }}
+                    selectedFile={thumbnailFile}
+                    label="Upload Thumbnail"
+                    description="JPG, PNG, or WebP (max 5MB)"
+                    compact
+                  />
+                )}
+              </CardContent>
+            </Card>
+
            {/* Settings */}
            <Card>
              <CardHeader>
