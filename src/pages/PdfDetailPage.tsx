@@ -1,20 +1,20 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { ArrowLeft, Save, Trash2, FileText, Globe, Users, Upload, Image } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
-import { FileUploadZone } from "@/components/modules/FileUploadZone";
-import { QuestionEditor, ClientAssignmentSelect } from "@/components/content";
-import { DeletePdfDialog } from "@/components/pdfs";
-import { usePdfs } from "@/hooks/usePdfs";
-import { useClients } from "@/hooks/useClients";
-import { useToast } from "@/hooks/use-toast";
-import { Question } from "@/types/video";
+ import { useState, useEffect } from "react";
+ import { useParams, useNavigate } from "react-router-dom";
+ import { ArrowLeft, Save, Trash2, FileText, Globe, Users } from "lucide-react";
+ import { Button } from "@/components/ui/button";
+ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+ import { Input } from "@/components/ui/input";
+ import { Label } from "@/components/ui/label";
+ import { Textarea } from "@/components/ui/textarea";
+ import { Switch } from "@/components/ui/switch";
+ import { Badge } from "@/components/ui/badge";
+ import { FileUploadZone } from "@/components/modules/FileUploadZone";
+ import { QuestionEditor, ClientAssignmentSelect } from "@/components/content";
+ import { DeletePdfDialog } from "@/components/pdfs";
+ import { usePdfs } from "@/hooks/usePdfs";
+ import { useClients } from "@/hooks/useClients";
+ import { useToast } from "@/hooks/use-toast";
+ import { Question } from "@/types/video";
  
  const PdfDetailPage = () => {
    const { id } = useParams<{ id: string }>();
@@ -81,114 +81,55 @@ import { Question } from "@/types/video";
  
    return (
      <div className="space-y-6">
-       {/* Top Navigation Bar */}
+       {/* Header */}
        <div className="flex items-center justify-between">
-         <Button variant="ghost" size="sm" onClick={() => navigate("/pdfs")} className="gap-2">
-           <ArrowLeft className="h-4 w-4" />
-           Back to PDFs
-         </Button>
+         <div className="flex items-center gap-4">
+           <Button variant="ghost" size="icon" onClick={() => navigate("/pdfs")}>
+             <ArrowLeft className="h-5 w-5" />
+           </Button>
+           <div>
+             <h1 className="text-2xl font-bold">{pdf.title}</h1>
+             <div className="flex items-center gap-2 mt-1">
+               {pdf.is_global ? (
+                 <Badge variant="outline" className="gap-1">
+                   <Globe className="h-3 w-3" />
+                   Global
+                 </Badge>
+               ) : (
+                 <Badge variant="outline" className="gap-1">
+                   <Users className="h-3 w-3" />
+                   Client-specific
+                 </Badge>
+               )}
+               {pdf.is_published ? (
+                 <Badge className="bg-success/10 text-success border-success/20">Published</Badge>
+               ) : (
+                 <Badge variant="secondary">Draft</Badge>
+               )}
+             </div>
+           </div>
+         </div>
          <div className="flex items-center gap-2">
-           <Button variant="outline" size="sm" onClick={() => setShowDelete(true)}>
+           <Button variant="outline" onClick={() => setShowDelete(true)}>
              <Trash2 className="mr-2 h-4 w-4" />
              Delete
            </Button>
-           <Button size="sm" onClick={handleSave}>
+           <Button onClick={handleSave}>
              <Save className="mr-2 h-4 w-4" />
              Save Changes
            </Button>
          </div>
        </div>
-
-       {/* Hero Section - PDF Preview & Thumbnail */}
-       <Card className="overflow-hidden">
-         <div className="grid md:grid-cols-2 gap-0">
-           {/* PDF Preview */}
-          <div className="bg-muted/30 p-4 border-r border-border">
-            <div className="flex items-center gap-2 mb-3">
-               <FileText className="h-5 w-5 text-primary" />
-               <h3 className="font-semibold">PDF File</h3>
-             </div>
-             {pdf.pdf_path && !pdfFile ? (
-              <div className="space-y-3">
-                <div className="rounded-lg bg-muted h-24 flex items-center justify-center">
-                  <FileText className="h-10 w-10 text-muted-foreground" />
-                 </div>
-                 <p className="text-sm text-muted-foreground truncate">{pdf.pdf_path}</p>
-                 <FileUploadZone
-                   accept=".pdf"
-                   maxSize={50 * 1024 * 1024}
-                   onFileSelect={setPdfFile}
-                   onFileRemove={() => setPdfFile(null)}
-                   selectedFile={pdfFile}
-                   label="Replace PDF"
-                   description="PDF files only (max 50MB)"
-                   compact
-                 />
-               </div>
-             ) : (
-               <FileUploadZone
-                 accept=".pdf"
-                 maxSize={50 * 1024 * 1024}
-                 onFileSelect={setPdfFile}
-                 onFileRemove={() => setPdfFile(null)}
-                 selectedFile={pdfFile}
-                 label="Upload PDF"
-                 description="PDF files only (max 50MB)"
-                compact
-               />
-             )}
-           </div>
-
-           {/* Thumbnail */}
-          <div className="p-4">
-            <div className="flex items-center gap-2 mb-3">
-               <Image className="h-5 w-5 text-primary" />
-               <h3 className="font-semibold">Thumbnail</h3>
-             </div>
-             {pdf.thumbnail_path && !thumbnailFile ? (
-              <div className="space-y-3">
-                 <img
-                   src={pdf.thumbnail_path}
-                   alt="Thumbnail"
-                  className="w-full max-w-[200px] rounded-lg object-cover aspect-video"
-                 />
-                 <FileUploadZone
-                   accept=".jpg,.jpeg,.png,.webp"
-                   maxSize={5 * 1024 * 1024}
-                   onFileSelect={setThumbnailFile}
-                   onFileRemove={() => setThumbnailFile(null)}
-                   selectedFile={thumbnailFile}
-                   label="Replace Thumbnail"
-                   description="JPG, PNG, or WebP (max 5MB)"
-                   compact
-                 />
-               </div>
-             ) : (
-              <div className="space-y-3">
-                <div className="rounded-lg bg-muted h-24 w-full max-w-[200px] flex items-center justify-center">
-                  <Image className="h-10 w-10 text-muted-foreground" />
-                 </div>
-                 <FileUploadZone
-                   accept=".jpg,.jpeg,.png,.webp"
-                   maxSize={5 * 1024 * 1024}
-                   onFileSelect={setThumbnailFile}
-                   onFileRemove={() => setThumbnailFile(null)}
-                   selectedFile={thumbnailFile}
-                   label="Upload Thumbnail"
-                   description="JPG, PNG, or WebP (max 5MB)"
-                   compact
-                 />
-               </div>
-             )}
-           </div>
-         </div>
-       </Card>
-
-       {/* Title & Description Section */}
-       <Card>
-         <CardContent className="pt-6">
-           <div className="grid md:grid-cols-2 gap-6">
-             <div className="space-y-4">
+ 
+       <div className="grid gap-6 lg:grid-cols-3">
+         {/* Main Content */}
+         <div className="space-y-6 lg:col-span-2">
+           {/* Basic Info */}
+           <Card>
+             <CardHeader>
+               <CardTitle>Basic Information</CardTitle>
+             </CardHeader>
+             <CardContent className="space-y-4">
                <div className="space-y-2">
                  <Label htmlFor="title">Title *</Label>
                  <Input
@@ -196,7 +137,6 @@ import { Question } from "@/types/video";
                    value={title}
                    onChange={(e) => setTitle(e.target.value)}
                    placeholder="Enter PDF title..."
-                   className="text-lg"
                  />
                </div>
                <div className="space-y-2">
@@ -209,78 +149,139 @@ import { Question } from "@/types/video";
                    rows={4}
                  />
                </div>
-             </div>
-
-             {/* Settings & Status */}
-             <div className="space-y-6">
-               <div className="rounded-lg border p-4 space-y-4">
-                 <h4 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">Visibility Settings</h4>
-                 
-                 <div className="flex items-center justify-between">
-                   <div className="space-y-0.5">
-                     <Label className="flex items-center gap-2">
-                       <Globe className="h-4 w-4" />
-                       Global
-                     </Label>
-                     <p className="text-sm text-muted-foreground">Available to all clients</p>
+             </CardContent>
+           </Card>
+ 
+           {/* PDF Preview */}
+           <Card>
+             <CardHeader>
+               <CardTitle>PDF File</CardTitle>
+             </CardHeader>
+             <CardContent>
+               {pdf.pdf_path && !pdfFile ? (
+                 <div className="space-y-4">
+                   <div className="rounded-lg bg-muted aspect-video flex items-center justify-center">
+                     <FileText className="h-16 w-16 text-muted-foreground" />
                    </div>
-                   <Switch checked={isGlobal} onCheckedChange={setIsGlobal} />
-                 </div>
-
-                 <div className="flex items-center justify-between">
-                   <div className="space-y-0.5">
-                     <Label>Published</Label>
-                     <p className="text-sm text-muted-foreground">Visible to users</p>
-                   </div>
-                   <Switch checked={isPublished} onCheckedChange={setIsPublished} />
-                 </div>
-
-                 {/* Status Badges */}
-                 <div className="flex items-center gap-2 pt-2 border-t">
-                   {isGlobal ? (
-                     <Badge variant="outline" className="gap-1">
-                       <Globe className="h-3 w-3" />
-                       Global
-                     </Badge>
-                   ) : (
-                     <Badge variant="outline" className="gap-1">
-                       <Users className="h-3 w-3" />
-                       Client-specific
-                     </Badge>
-                   )}
-                   {isPublished ? (
-                     <Badge className="bg-success/10 text-success border-success/20">Published</Badge>
-                   ) : (
-                     <Badge variant="secondary">Draft</Badge>
-                   )}
-                 </div>
-               </div>
-
-               {/* Client Assignment */}
-               {!isGlobal && (
-                 <div className="rounded-lg border p-4 space-y-3">
-                   <h4 className="font-medium text-sm text-muted-foreground uppercase tracking-wide">Client Assignment</h4>
-                   <ClientAssignmentSelect
-                     clients={clients}
-                     selectedIds={clientIds}
-                     onChange={setClientIds}
+                   <p className="text-sm text-muted-foreground">{pdf.pdf_path}</p>
+                   <FileUploadZone
+                     accept=".pdf"
+                     maxSize={50 * 1024 * 1024}
+                     onFileSelect={setPdfFile}
+                     onFileRemove={() => setPdfFile(null)}
+                     selectedFile={pdfFile}
+                     label="Replace PDF"
+                     description="PDF files only (max 50MB)"
+                     compact
                    />
                  </div>
+               ) : (
+                 <FileUploadZone
+                   accept=".pdf"
+                   maxSize={50 * 1024 * 1024}
+                   onFileSelect={setPdfFile}
+                   onFileRemove={() => setPdfFile(null)}
+                   selectedFile={pdfFile}
+                   label="Upload PDF"
+                   description="PDF files only (max 50MB)"
+                 />
                )}
-             </div>
-           </div>
-         </CardContent>
-       </Card>
-
-       {/* Quiz Questions */}
-       <Card>
-         <CardHeader>
-           <CardTitle>Quiz Questions</CardTitle>
-         </CardHeader>
-         <CardContent>
-           <QuestionEditor questions={questions} onChange={setQuestions} />
-         </CardContent>
-       </Card>
+             </CardContent>
+           </Card>
+ 
+           {/* Thumbnail */}
+           <Card>
+             <CardHeader>
+               <CardTitle>Thumbnail</CardTitle>
+             </CardHeader>
+             <CardContent>
+               {pdf.thumbnail_path && !thumbnailFile ? (
+                 <div className="space-y-4">
+                   <img
+                     src={pdf.thumbnail_path}
+                     alt="Thumbnail"
+                     className="w-full max-w-md rounded-lg object-cover"
+                   />
+                   <FileUploadZone
+                     accept=".jpg,.jpeg,.png,.webp"
+                     maxSize={5 * 1024 * 1024}
+                     onFileSelect={setThumbnailFile}
+                     onFileRemove={() => setThumbnailFile(null)}
+                     selectedFile={thumbnailFile}
+                     label="Replace Thumbnail"
+                     description="JPG, PNG, or WebP (max 5MB)"
+                     compact
+                   />
+                 </div>
+               ) : (
+                 <FileUploadZone
+                   accept=".jpg,.jpeg,.png,.webp"
+                   maxSize={5 * 1024 * 1024}
+                   onFileSelect={setThumbnailFile}
+                   onFileRemove={() => setThumbnailFile(null)}
+                   selectedFile={thumbnailFile}
+                   label="Upload Thumbnail"
+                   description="JPG, PNG, or WebP (max 5MB)"
+                   compact
+                 />
+               )}
+             </CardContent>
+           </Card>
+ 
+           {/* Q&A */}
+           <Card>
+             <CardHeader>
+               <CardTitle>Quiz Questions</CardTitle>
+             </CardHeader>
+             <CardContent>
+               <QuestionEditor questions={questions} onChange={setQuestions} />
+             </CardContent>
+           </Card>
+         </div>
+ 
+         {/* Sidebar */}
+         <div className="space-y-6">
+           {/* Settings */}
+           <Card>
+             <CardHeader>
+               <CardTitle>Settings</CardTitle>
+             </CardHeader>
+             <CardContent className="space-y-6">
+               <div className="flex items-center justify-between">
+                 <div className="space-y-0.5">
+                   <Label>Global</Label>
+                   <p className="text-sm text-muted-foreground">Available to all clients</p>
+                 </div>
+                 <Switch checked={isGlobal} onCheckedChange={setIsGlobal} />
+               </div>
+ 
+               <div className="flex items-center justify-between">
+                 <div className="space-y-0.5">
+                   <Label>Published</Label>
+                   <p className="text-sm text-muted-foreground">Visible to users</p>
+                 </div>
+                 <Switch checked={isPublished} onCheckedChange={setIsPublished} />
+               </div>
+             </CardContent>
+           </Card>
+ 
+           {/* Client Assignment */}
+           {!isGlobal && (
+             <Card>
+               <CardHeader>
+                 <CardTitle>Client Assignment</CardTitle>
+               </CardHeader>
+               <CardContent>
+                 <ClientAssignmentSelect
+                   clients={clients}
+                   selectedIds={clientIds}
+                   onChange={setClientIds}
+                 />
+               </CardContent>
+             </Card>
+           )}
+         </div>
+       </div>
  
        {/* Delete Dialog */}
        <DeletePdfDialog
