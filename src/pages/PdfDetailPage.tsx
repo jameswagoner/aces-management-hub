@@ -154,122 +154,6 @@ import { ArrowLeft, Save, Trash2, FileText, Globe, Users, Upload, X } from "luci
              </CardContent>
            </Card>
  
-            {/* PDF File & Thumbnail Row */}
-            <div className="grid gap-6 md:grid-cols-2">
-              {/* PDF File */}
-              <Card>
-                <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
-                  <CardTitle className="text-base">PDF File</CardTitle>
-                  {pdf.pdf_path && !isReplacingPdf && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsReplacingPdf(true)}
-                      className="h-8 text-xs"
-                    >
-                      <Upload className="mr-1 h-3 w-3" />
-                      Replace
-                    </Button>
-                  )}
-                  {isReplacingPdf && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setIsReplacingPdf(false);
-                        setPdfFile(null);
-                      }}
-                      className="h-8 text-xs"
-                    >
-                      <X className="mr-1 h-3 w-3" />
-                      Cancel
-                    </Button>
-                  )}
-                </CardHeader>
-                <CardContent>
-                  {pdf.pdf_path && !isReplacingPdf ? (
-                    <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
-                      <FileText className="h-8 w-8 text-muted-foreground shrink-0" />
-                      <p className="text-sm text-muted-foreground truncate">{pdf.pdf_path}</p>
-                   </div>
-                  ) : (
-                   <FileUploadZone
-                     accept=".pdf"
-                     maxSize={50 * 1024 * 1024}
-                      onFileSelect={(file) => {
-                        setPdfFile(file);
-                        setIsReplacingPdf(false);
-                      }}
-                      onFileRemove={() => {
-                        setPdfFile(null);
-                      }}
-                     selectedFile={pdfFile}
-                      label="Upload PDF"
-                     description="PDF files only (max 50MB)"
-                     compact
-                   />
-                  )}
-                </CardContent>
-              </Card>
- 
-              {/* Thumbnail */}
-              <Card>
-                <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
-                  <CardTitle className="text-base">Thumbnail</CardTitle>
-                  {pdf.thumbnail_path && !isReplacingThumbnail && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => setIsReplacingThumbnail(true)}
-                      className="h-8 text-xs"
-                    >
-                      <Upload className="mr-1 h-3 w-3" />
-                      Replace
-                    </Button>
-                  )}
-                  {isReplacingThumbnail && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        setIsReplacingThumbnail(false);
-                        setThumbnailFile(null);
-                      }}
-                      className="h-8 text-xs"
-                    >
-                      <X className="mr-1 h-3 w-3" />
-                      Cancel
-                    </Button>
-                  )}
-                </CardHeader>
-                <CardContent>
-                  {pdf.thumbnail_path && !isReplacingThumbnail ? (
-                    <img
-                      src={pdf.thumbnail_path}
-                      alt="Thumbnail"
-                      className="h-24 w-auto rounded-lg object-cover"
-                    />
-                  ) : (
-                    <FileUploadZone
-                      accept=".jpg,.jpeg,.png,.webp"
-                      maxSize={5 * 1024 * 1024}
-                      onFileSelect={(file) => {
-                        setThumbnailFile(file);
-                        setIsReplacingThumbnail(false);
-                      }}
-                      onFileRemove={() => {
-                        setThumbnailFile(null);
-                      }}
-                      selectedFile={thumbnailFile}
-                      label="Upload Thumbnail"
-                      description="JPG, PNG, or WebP (max 5MB)"
-                      compact
-                    />
-                  )}
-                </CardContent>
-              </Card>
-            </div>
- 
            {/* Q&A */}
            <Card>
              <CardHeader>
@@ -283,6 +167,119 @@ import { ArrowLeft, Save, Trash2, FileText, Globe, Users, Upload, X } from "luci
  
          {/* Sidebar */}
          <div className="space-y-6">
+            {/* PDF File */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">PDF File</CardTitle>
+                {pdf.pdf_path && !isReplacingPdf && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsReplacingPdf(true)}
+                    className="h-8 text-xs"
+                  >
+                    <Upload className="mr-1 h-3 w-3" />
+                    Replace
+                  </Button>
+                )}
+                {isReplacingPdf && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setIsReplacingPdf(false);
+                      setPdfFile(null);
+                    }}
+                    className="h-8 text-xs"
+                  >
+                    <X className="mr-1 h-3 w-3" />
+                    Cancel
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {pdf.pdf_path && !isReplacingPdf ? (
+                  <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
+                    <FileText className="h-8 w-8 text-muted-foreground shrink-0" />
+                    <p className="text-sm text-muted-foreground truncate">{pdf.pdf_path}</p>
+                  </div>
+                ) : (
+                  <FileUploadZone
+                    accept=".pdf"
+                    maxSize={50 * 1024 * 1024}
+                    onFileSelect={(file) => {
+                      setPdfFile(file);
+                      setIsReplacingPdf(false);
+                    }}
+                    onFileRemove={() => {
+                      setPdfFile(null);
+                    }}
+                    selectedFile={pdfFile}
+                    label="Upload PDF"
+                    description="PDF files only (max 50MB)"
+                    compact
+                  />
+                )}
+              </CardContent>
+            </Card>
+
+            {/* Thumbnail */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Thumbnail</CardTitle>
+                {pdf.thumbnail_path && !isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsReplacingThumbnail(true)}
+                    className="h-8 text-xs"
+                  >
+                    <Upload className="mr-1 h-3 w-3" />
+                    Replace
+                  </Button>
+                )}
+                {isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setIsReplacingThumbnail(false);
+                      setThumbnailFile(null);
+                    }}
+                    className="h-8 text-xs"
+                  >
+                    <X className="mr-1 h-3 w-3" />
+                    Cancel
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {pdf.thumbnail_path && !isReplacingThumbnail ? (
+                  <img
+                    src={pdf.thumbnail_path}
+                    alt="Thumbnail"
+                    className="h-24 w-auto rounded-lg object-cover"
+                  />
+                ) : (
+                  <FileUploadZone
+                    accept=".jpg,.jpeg,.png,.webp"
+                    maxSize={5 * 1024 * 1024}
+                    onFileSelect={(file) => {
+                      setThumbnailFile(file);
+                      setIsReplacingThumbnail(false);
+                    }}
+                    onFileRemove={() => {
+                      setThumbnailFile(null);
+                    }}
+                    selectedFile={thumbnailFile}
+                    label="Upload Thumbnail"
+                    description="JPG, PNG, or WebP (max 5MB)"
+                    compact
+                  />
+                )}
+              </CardContent>
+            </Card>
+
            {/* Settings */}
            <Card>
              <CardHeader>
