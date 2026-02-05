@@ -41,6 +41,10 @@
      setShowDeleteConfirm(false);
    };
  
+  if (selectedCount === 0) {
+    return null;
+  }
+
    return (
      <>
        <DropdownMenu>
@@ -48,16 +52,13 @@
            <Button
              variant="outline"
              size="sm"
-             disabled={selectedCount === 0}
              className="ml-auto"
            >
              <MoreHorizontal className="mr-2 h-4 w-4" />
              Bulk Actions
-             {selectedCount > 0 && (
-               <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
-                 {selectedCount}
-               </span>
-             )}
+            <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
+              {selectedCount}
+            </span>
            </Button>
          </DropdownMenuTrigger>
          <DropdownMenuContent align="end">
