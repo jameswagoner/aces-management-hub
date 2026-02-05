@@ -152,82 +152,6 @@
              </CardContent>
            </Card>
  
-           {/* PDF Preview */}
-           <Card>
-             <CardHeader>
-               <CardTitle>PDF File</CardTitle>
-             </CardHeader>
-             <CardContent>
-               {pdf.pdf_path && !pdfFile ? (
-                 <div className="space-y-4">
-                   <div className="rounded-lg bg-muted aspect-video flex items-center justify-center">
-                     <FileText className="h-16 w-16 text-muted-foreground" />
-                   </div>
-                   <p className="text-sm text-muted-foreground">{pdf.pdf_path}</p>
-                   <FileUploadZone
-                     accept=".pdf"
-                     maxSize={50 * 1024 * 1024}
-                     onFileSelect={setPdfFile}
-                     onFileRemove={() => setPdfFile(null)}
-                     selectedFile={pdfFile}
-                     label="Replace PDF"
-                     description="PDF files only (max 50MB)"
-                     compact
-                   />
-                 </div>
-               ) : (
-                 <FileUploadZone
-                   accept=".pdf"
-                   maxSize={50 * 1024 * 1024}
-                   onFileSelect={setPdfFile}
-                   onFileRemove={() => setPdfFile(null)}
-                   selectedFile={pdfFile}
-                   label="Upload PDF"
-                   description="PDF files only (max 50MB)"
-                 />
-               )}
-             </CardContent>
-           </Card>
- 
-           {/* Thumbnail */}
-           <Card>
-             <CardHeader>
-               <CardTitle>Thumbnail</CardTitle>
-             </CardHeader>
-             <CardContent>
-               {pdf.thumbnail_path && !thumbnailFile ? (
-                 <div className="space-y-4">
-                   <img
-                     src={pdf.thumbnail_path}
-                     alt="Thumbnail"
-                     className="w-full max-w-md rounded-lg object-cover"
-                   />
-                   <FileUploadZone
-                     accept=".jpg,.jpeg,.png,.webp"
-                     maxSize={5 * 1024 * 1024}
-                     onFileSelect={setThumbnailFile}
-                     onFileRemove={() => setThumbnailFile(null)}
-                     selectedFile={thumbnailFile}
-                     label="Replace Thumbnail"
-                     description="JPG, PNG, or WebP (max 5MB)"
-                     compact
-                   />
-                 </div>
-               ) : (
-                 <FileUploadZone
-                   accept=".jpg,.jpeg,.png,.webp"
-                   maxSize={5 * 1024 * 1024}
-                   onFileSelect={setThumbnailFile}
-                   onFileRemove={() => setThumbnailFile(null)}
-                   selectedFile={thumbnailFile}
-                   label="Upload Thumbnail"
-                   description="JPG, PNG, or WebP (max 5MB)"
-                   compact
-                 />
-               )}
-             </CardContent>
-           </Card>
- 
            {/* Q&A */}
            <Card>
              <CardHeader>
@@ -280,6 +204,82 @@
                </CardContent>
              </Card>
            )}
+
+           {/* PDF File */}
+           <Card>
+             <CardHeader>
+               <CardTitle>PDF File</CardTitle>
+             </CardHeader>
+             <CardContent>
+               {pdf.pdf_path && !pdfFile ? (
+                 <div className="space-y-4">
+                   <div className="rounded-lg bg-muted aspect-video flex items-center justify-center">
+                     <FileText className="h-16 w-16 text-muted-foreground" />
+                   </div>
+                   <p className="text-sm text-muted-foreground">{pdf.pdf_path}</p>
+                   <FileUploadZone
+                     accept=".pdf"
+                     maxSize={50 * 1024 * 1024}
+                     onFileSelect={setPdfFile}
+                     onFileRemove={() => setPdfFile(null)}
+                     selectedFile={pdfFile}
+                     label="Replace PDF"
+                     description="PDF files only (max 50MB)"
+                     compact
+                   />
+                 </div>
+               ) : (
+                 <FileUploadZone
+                   accept=".pdf"
+                   maxSize={50 * 1024 * 1024}
+                   onFileSelect={setPdfFile}
+                   onFileRemove={() => setPdfFile(null)}
+                   selectedFile={pdfFile}
+                   label="Upload PDF"
+                   description="PDF files only (max 50MB)"
+                 />
+               )}
+             </CardContent>
+           </Card>
+
+           {/* Thumbnail */}
+           <Card>
+             <CardHeader>
+               <CardTitle>Thumbnail</CardTitle>
+             </CardHeader>
+             <CardContent>
+               {pdf.thumbnail_path && !thumbnailFile ? (
+                 <div className="space-y-4">
+                   <img
+                     src={pdf.thumbnail_path}
+                     alt="Thumbnail"
+                     className="w-full max-w-md rounded-lg object-cover"
+                   />
+                   <FileUploadZone
+                     accept=".jpg,.jpeg,.png,.webp"
+                     maxSize={5 * 1024 * 1024}
+                     onFileSelect={setThumbnailFile}
+                     onFileRemove={() => setThumbnailFile(null)}
+                     selectedFile={thumbnailFile}
+                     label="Replace Thumbnail"
+                     description="JPG, PNG, or WebP (max 5MB)"
+                     compact
+                   />
+                 </div>
+               ) : (
+                 <FileUploadZone
+                   accept=".jpg,.jpeg,.png,.webp"
+                   maxSize={5 * 1024 * 1024}
+                   onFileSelect={setThumbnailFile}
+                   onFileRemove={() => setThumbnailFile(null)}
+                   selectedFile={thumbnailFile}
+                   label="Upload Thumbnail"
+                   description="JPG, PNG, or WebP (max 5MB)"
+                   compact
+                 />
+               )}
+             </CardContent>
+           </Card>
          </div>
        </div>
  
