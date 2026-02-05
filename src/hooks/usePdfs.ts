@@ -138,6 +138,29 @@
      return pdfs.find((p) => p.id === id);
    }, [pdfs]);
  
+  const bulkUpdatePdfs = useCallback((ids: string[], data: Partial<Pick<Pdf, 'is_published' | 'is_global'>>): void => {
+    const existing = loadPdfs();
+    const updated = existing.map((p) => {
+      if (ids.includes(p.id)) {
+        return {
+          ...p,
+          ...data,
+          client_ids: data.is_global ? [] : p.client_ids,
+          updatedAt: new Date().toISOString(),
+        };
+      }
+      return p;
+    });
+    savePdfs(updated);
+    setPdfs(updated);
+  }, []);
+
+  const bulkDeletePdfs = useCallback((ids: string[]): void => {
+    const updated = loadPdfs().filter((p) => !ids.includes(p.id));
+    savePdfs(updated);
+    setPdfs(updated);
+  }, []);
+
    return {
      pdfs,
      loading,
@@ -145,5 +168,7 @@
      updatePdf,
      deletePdf,
      getPdf,
+    bulkUpdatePdfs,
+    bulkDeletePdfs,
    };
  }
