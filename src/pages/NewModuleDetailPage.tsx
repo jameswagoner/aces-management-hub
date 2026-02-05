@@ -181,7 +181,7 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
             <Card>
               <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
                 <CardTitle className="text-base">Thumbnail</CardTitle>
-                {(module.thumbnail_path || thumbnailFile) && !isReplacingThumbnail && (
+                {(module.thumbnail_path || thumbnailFile) && !isReplacingThumbnail ? (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -191,8 +191,7 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
                     <Upload className="mr-1 h-3 w-3" />
                     Replace
                   </Button>
-                )}
-                {isReplacingThumbnail && (
+                ) : isReplacingThumbnail ? (
                   <Button
                     variant="ghost"
                     size="sm"
@@ -204,12 +203,18 @@ import { FileUploadZone } from "@/components/modules/FileUploadZone";
                     <X className="mr-1 h-3 w-3" />
                     Cancel
                   </Button>
-                )}
+                ) : null}
               </CardHeader>
               <CardContent>
-                {(module.thumbnail_path || thumbnailFile) && !isReplacingThumbnail ? (
+                {thumbnailFile && !isReplacingThumbnail ? (
                   <img
-                    src={thumbnailFile ? URL.createObjectURL(thumbnailFile) : module.thumbnail_path!}
+                    src={URL.createObjectURL(thumbnailFile)}
+                    alt="Thumbnail"
+                    className="h-24 w-auto rounded-lg object-cover"
+                  />
+                ) : module.thumbnail_path && !isReplacingThumbnail ? (
+                  <img
+                    src={module.thumbnail_path}
                     alt="Thumbnail"
                     className="h-24 w-auto rounded-lg object-cover"
                   />
