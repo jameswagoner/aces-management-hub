@@ -1,5 +1,5 @@
  import { useState } from "react";
- import { MoreHorizontal, Globe, Eye, Trash2 } from "lucide-react";
+import { Globe, Eye, Trash2 } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import {
    DropdownMenu,
@@ -51,10 +51,8 @@
          <DropdownMenuTrigger asChild>
            <Button
              variant="outline"
-             size="sm"
              className="ml-auto"
            >
-             <MoreHorizontal className="mr-2 h-4 w-4" />
              Bulk Actions
             <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground">
               {selectedCount}
