@@ -1,6 +1,6 @@
  import { useState, useEffect } from "react";
  import { useParams, useNavigate } from "react-router-dom";
- import { ArrowLeft, Save, Trash2, Video, Globe, Users } from "lucide-react";
+import { ArrowLeft, Save, Trash2, Video, Globe, Users, Upload, X } from "lucide-react";
  import { Button } from "@/components/ui/button";
  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
  import { Input } from "@/components/ui/input";
@@ -41,6 +41,8 @@
    const [videoFile, setVideoFile] = useState<File | null>(null);
    const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
    const [showDelete, setShowDelete] = useState(false);
+  const [isReplacingVideo, setIsReplacingVideo] = useState(false);
+  const [isReplacingThumbnail, setIsReplacingThumbnail] = useState(false);
  
    useEffect(() => {
      if (video) {
@@ -142,98 +144,93 @@
        <div className="grid gap-6 lg:grid-cols-3">
          {/* Main Content */}
          <div className="space-y-6 lg:col-span-2">
-           {/* Basic Info */}
+            {/* Video */}
            <Card>
-             <CardHeader>
-               <CardTitle>Basic Information</CardTitle>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Video</CardTitle>
+                <div className="flex items-center gap-2">
+                  {video.transcoding_status === 'failed' && (
+                    <Button variant="outline" size="sm" onClick={handleRetryTranscoding} className="h-8 text-xs">
+                      Retry
+                    </Button>
+                  )}
+                  {video.video_path && !isReplacingVideo && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setIsReplacingVideo(true)}
+                      className="h-8 text-xs"
+                    >
+                      <Upload className="mr-1 h-3 w-3" />
+                      Replace
+                    </Button>
+                  )}
+                  {isReplacingVideo && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => {
+                        setIsReplacingVideo(false);
+                        setVideoFile(null);
+                      }}
+                      className="h-8 text-xs"
+                    >
+                      <X className="mr-1 h-3 w-3" />
+                      Cancel
+                    </Button>
+                  )}
+                </div>
              </CardHeader>
-             <CardContent className="space-y-4">
-               <div className="space-y-2">
-                 <Label htmlFor="title">Title *</Label>
-                 <Input
-                   id="title"
-                   value={title}
-                   onChange={(e) => setTitle(e.target.value)}
-                   placeholder="Enter video title..."
+              <CardContent>
+                {video.video_path && !isReplacingVideo ? (
+                  <div className="flex items-center gap-3 rounded-lg border bg-muted/50 p-3">
+                    <Video className="h-8 w-8 text-muted-foreground shrink-0" />
+                    <p className="text-sm text-muted-foreground truncate">{video.video_path}</p>
+                  </div>
+                ) : (
+                  <FileUploadZone
+                    accept=".mp4,.mov,.avi,.webm"
+                    onFileSelect={(file) => {
+                      setVideoFile(file);
+                      setIsReplacingVideo(false);
+                    }}
+                    onFileRemove={() => {
+                      setVideoFile(null);
+                    }}
+                    selectedFile={videoFile}
+                    label="Upload Video"
+                    description="MP4, MOV, AVI, or WebM (max 500MB)"
+                    compact
                  />
-               </div>
-               <div className="space-y-2">
-                 <Label htmlFor="description">Description</Label>
-                 <Textarea
-                   id="description"
-                   value={description}
-                   onChange={(e) => setDescription(e.target.value)}
-                   placeholder="Enter video description..."
-                   rows={4}
-                 />
-               </div>
+                )}
              </CardContent>
            </Card>
  
-           {/* Video Preview / Upload */}
+            {/* Basic Info */}
            <Card>
-             <CardHeader className="flex flex-row items-center justify-between">
-               <CardTitle>Video</CardTitle>
-               {video.transcoding_status === 'failed' && (
-                 <Button variant="outline" size="sm" onClick={handleRetryTranscoding}>
-                   Retry Transcoding
-                 </Button>
-               )}
+              <CardHeader>
+                <CardTitle>Basic Information</CardTitle>
              </CardHeader>
-             <CardContent>
-               {video.video_path ? (
-                 <div className="rounded-lg bg-muted aspect-video flex items-center justify-center">
-                   <Video className="h-16 w-16 text-muted-foreground" />
-                 </div>
-               ) : (
-                 <FileUploadZone
-                   accept=".mp4,.mov,.avi,.webm"
-                   onFileSelect={setVideoFile}
-                   onFileRemove={() => setVideoFile(null)}
-                   selectedFile={videoFile}
-                   label="Upload Video"
-                   description="MP4, MOV, AVI, or WebM (max 500MB)"
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="title">Title *</Label>
+                  <Input
+                    id="title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="Enter video title..."
                  />
-               )}
-             </CardContent>
-           </Card>
- 
-           {/* Thumbnail */}
-           <Card>
-             <CardHeader>
-               <CardTitle>Thumbnail</CardTitle>
-             </CardHeader>
-             <CardContent>
-               {video.thumbnail_path && !thumbnailFile ? (
-                 <div className="space-y-4">
-                   <img
-                     src={video.thumbnail_path}
-                     alt="Thumbnail"
-                     className="w-full max-w-md rounded-lg object-cover"
-                   />
-                   <FileUploadZone
-                     accept=".jpg,.jpeg,.png,.webp"
-                     maxSize={5 * 1024 * 1024}
-                     onFileSelect={setThumbnailFile}
-                     onFileRemove={() => setThumbnailFile(null)}
-                     selectedFile={thumbnailFile}
-                     label="Replace Thumbnail"
-                     description="JPG, PNG, or WebP (max 5MB)"
-                     compact
-                   />
-                 </div>
-               ) : (
-                 <FileUploadZone
-                   accept=".jpg,.jpeg,.png,.webp"
-                   maxSize={5 * 1024 * 1024}
-                   onFileSelect={setThumbnailFile}
-                   onFileRemove={() => setThumbnailFile(null)}
-                   selectedFile={thumbnailFile}
-                   label="Upload Thumbnail"
-                   description="JPG, PNG, or WebP (max 5MB)"
-                   compact
-                 />
-               )}
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="description">Description</Label>
+                  <Textarea
+                    id="description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Enter video description..."
+                    rows={4}
+                  />
+                </div>
              </CardContent>
            </Card>
  
@@ -250,6 +247,63 @@
  
          {/* Sidebar */}
          <div className="space-y-6">
+            {/* Thumbnail */}
+            <Card>
+              <CardHeader className="pb-3 flex flex-row items-center justify-between space-y-0">
+                <CardTitle className="text-base">Thumbnail</CardTitle>
+                {video.thumbnail_path && !isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setIsReplacingThumbnail(true)}
+                    className="h-8 text-xs"
+                  >
+                    <Upload className="mr-1 h-3 w-3" />
+                    Replace
+                  </Button>
+                )}
+                {isReplacingThumbnail && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setIsReplacingThumbnail(false);
+                      setThumbnailFile(null);
+                    }}
+                    className="h-8 text-xs"
+                  >
+                    <X className="mr-1 h-3 w-3" />
+                    Cancel
+                  </Button>
+                )}
+              </CardHeader>
+              <CardContent>
+                {video.thumbnail_path && !isReplacingThumbnail ? (
+                  <img
+                    src={video.thumbnail_path}
+                    alt="Thumbnail"
+                    className="h-24 w-auto rounded-lg object-cover"
+                  />
+                ) : (
+                  <FileUploadZone
+                    accept=".jpg,.jpeg,.png,.webp"
+                    maxSize={5 * 1024 * 1024}
+                    onFileSelect={(file) => {
+                      setThumbnailFile(file);
+                      setIsReplacingThumbnail(false);
+                    }}
+                    onFileRemove={() => {
+                      setThumbnailFile(null);
+                    }}
+                    selectedFile={thumbnailFile}
+                    label="Upload Thumbnail"
+                    description="JPG, PNG, or WebP (max 5MB)"
+                    compact
+                  />
+                )}
+              </CardContent>
+            </Card>
+
            {/* Settings */}
            <Card>
              <CardHeader>
