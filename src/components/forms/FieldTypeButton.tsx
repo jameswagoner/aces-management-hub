@@ -25,7 +25,7 @@ export function FieldTypeButton({ type, onClick }: FieldTypeButtonProps) {
   return (
     <Button
       variant="outline"
-      className="flex flex-col items-center gap-2 h-auto py-4 px-6"
+      className="flex flex-col items-center gap-2 h-auto py-4 px-6 w-[120px]"
       onClick={() => onClick(type)}
     >
       <Icon className="h-5 w-5" />
