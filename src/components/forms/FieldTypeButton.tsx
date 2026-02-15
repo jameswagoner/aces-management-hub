@@ -1,4 +1,4 @@
-import { Type, AlignLeft, Image } from "lucide-react";
+import { Type, AlignLeft, Image, List, CircleDot, CheckSquare, ToggleLeft, SeparatorHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormFieldType } from "@/types/form";
 
@@ -11,6 +11,11 @@ const fieldConfig: Record<FormFieldType, { icon: typeof Type; label: string }> =
   text: { icon: Type, label: "Text Input" },
   textarea: { icon: AlignLeft, label: "Text Area" },
   image: { icon: Image, label: "Image Upload" },
+  select: { icon: List, label: "Dropdown" },
+  radio: { icon: CircleDot, label: "Radio Group" },
+  checkbox: { icon: CheckSquare, label: "Checkbox" },
+  toggle: { icon: ToggleLeft, label: "Toggle" },
+  section: { icon: SeparatorHorizontal, label: "Section" },
 };
 
 export function FieldTypeButton({ type, onClick }: FieldTypeButtonProps) {

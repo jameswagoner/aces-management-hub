@@ -49,7 +49,12 @@ export function FormCanvas({
           <div className="flex flex-wrap gap-3">
             <FieldTypeButton type="text" onClick={onAddField} />
             <FieldTypeButton type="textarea" onClick={onAddField} />
+            <FieldTypeButton type="select" onClick={onAddField} />
+            <FieldTypeButton type="radio" onClick={onAddField} />
+            <FieldTypeButton type="checkbox" onClick={onAddField} />
+            <FieldTypeButton type="toggle" onClick={onAddField} />
             <FieldTypeButton type="image" onClick={onAddField} />
+            <FieldTypeButton type="section" onClick={onAddField} />
           </div>
         </CardContent>
       </Card>

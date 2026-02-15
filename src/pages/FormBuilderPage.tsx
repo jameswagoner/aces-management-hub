@@ -32,12 +32,19 @@ export default function FormBuilderPage() {
   }, [id, isNew, getForm]);
 
   const handleAddField = (type: FormFieldType) => {
+    const needsOptions = type === "select" || type === "radio";
     const newField: FormField = {
       id: crypto.randomUUID(),
       type,
       label: "",
       placeholder: "",
       required: false,
+      ...(needsOptions && {
+        options: [
+          { id: crypto.randomUUID(), label: "Option 1" },
+          { id: crypto.randomUUID(), label: "Option 2" },
+        ],
+      }),
     };
     setFields([...fields, newField]);
   };
