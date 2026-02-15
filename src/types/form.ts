@@ -1,4 +1,9 @@
-export type FormFieldType = "text" | "textarea" | "image";
+export type FormFieldType = "text" | "textarea" | "image" | "select" | "radio" | "checkbox" | "toggle" | "section";
+
+export interface FormFieldOption {
+  id: string;
+  label: string;
+}
 
 export interface FormField {
   id: string;
@@ -6,6 +11,7 @@ export interface FormField {
   label: string;
   placeholder?: string;
   required: boolean;
+  options?: FormFieldOption[];
 }
 
 export interface Form {
