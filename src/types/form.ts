@@ -12,6 +12,7 @@ export interface FormField {
   placeholder?: string;
   required: boolean;
   options?: FormFieldOption[];
+  description?: string;
 }
 
 export interface Form {

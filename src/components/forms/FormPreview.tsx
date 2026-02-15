@@ -50,6 +50,11 @@ export function FormPreview({ name, fields }: FormPreviewProps) {
                         {field.label}
                       </p>
                     )}
+                    {field.description && (
+                      <p className="text-xs text-muted-foreground mb-2">
+                        {field.description}
+                      </p>
+                    )}
                     <Separator />
                   </div>
                 );
